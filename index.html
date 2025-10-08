@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Equi-Aprender - Business Plan completo para recursos pedagógicos equestres para crianças com TDAH">
+    <title>Equi-Aprender - Business Plan Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #667eea;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        nav button.active {
+            background: #764ba2;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric h4 {
+            color: white;
+            margin: 0;
+            font-size: 1em;
+        }
+
+        .metric .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            table {
+                display: table;
+            }
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .wireframe {
+            border: 2px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .wireframe-screen {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            min-height: 200px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #764ba2;
+            border: 3px solid white;
+        }
+
+        .question {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .question strong {
+            color: #1976d2;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .btn-print {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .btn-print:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            nav, .btn-print {
+                display: none;
+            }
+            .section {
+                display: block;
+                page-break-after: always;
+            }
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .status-bar {
+            background: #e9ecef;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .status-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            nav {
+                flex-direction: column;
+            }
+            nav button {
+                width: 100%;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 10px;
+            }
+            .section {
+                padding: 20px;
+            }
+        }
+
+        .phase-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .phase-mvp {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .phase-dev {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .phase-launch {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .phase-scale {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐴 Equi-Aprender</h1>
+            <p class="tagline">Recursos Pedagógicos Equestres para Crianças com TDAH</p>
+            <p style="margin-top: 10px; color: #666;">Business Plan Completo 2025-2027</p>
+        </header>
+
+        <nav>
+            <button onclick="showSection('sumario')" class="active">Sumário Executivo</button>
+            <button onclick="showSection('analise')">Análise de Mercado</button>
+            <button onclick="showSection('produtos')">Produtos & Serviços</button>
+            <button onclick="showSection('marketing')">Marketing</button>
+            <button onclick="showSection('financeiro')">Plano Financeiro</button>
+            <button onclick="showSection('wireframes')">Wireframes</button>
+            <button onclick="showSection('entrevistas')">Script de Entrevistas</button>
+            <button onclick="showSection('cronograma')">Cronograma Técnico</button>
+        </nav>
+
+        <button class="btn-print" onclick="window.print()">📄 Imprimir Business Plan</button>
+
+        <!-- SUMÁRIO EXECUTIVO -->
+        <div id="sumario" class="section active">
+            <h2>📋 Sumário Executivo</h2>
+            
+            <div class="card">
+                <h3>Visão Geral do Negócio</h3>
+                <p><strong>Nome:</strong> Equi-Aprender</p>
+                <p><strong>Proposta de Valor:</strong> Ecossistema completo de recursos pedagógicos (físicos + digitais) com temática equestre, cientificamente fundamentado em neurociência comportamental, para apoiar a aprendizagem e desenvolvimento de crianças com TDAH (4-12 anos).</p>
+                <p><strong>Fundadora:</strong> Especialista em TI, Neurociência Comportamental e Psicopedagogia</p>
+            </div>
+
+            <h3>Problema Identificado</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>5-8% das crianças</strong> no Brasil têm diagnóstico de TDAH</li>
+                    <li>Recursos pedagógicos tradicionais não atendem às necessidades de atenção curta e alta necessidade de movimento</li>
+                    <li>Pais e educadores carecem de ferramentas baseadas em evidências científicas</li>
+                    <li>Estigma e falta de compreensão sobre TDAH</li>
+                    <li>Alto custo de terapias especializadas (equoterapia custa R$ 200-400/sessão)</li>
+                </ul>
+            </div>
+
+            <h3>Solução</h3>
+            <div class="card">
+                <p><strong>Linha de Produtos Físicos:</strong></p>
+                <ul>
+                    <li>Kit de Regulação Sensorial "Cavalinho Calmo"</li>
+                    <li>Jogo de Tabuleiro "Corrida dos Pôneis"</li>
+                    <li>Caderno Interativo "Diário do Cavaleiro"</li>
+                    <li>Quebra-Cabeças Progressivos</li>
+                    <li>Cards de Rotina Visual</li>
+                </ul>
+
+                <p><strong>Plataforma Digital:</strong></p>
+                <ul>
+                    <li>App gamificado "Haras Virtual"</li>
+                    <li>Módulos pedagógicos adaptativos</li>
+                    <li>Recursos de mindfulness e autorregulação</li>
+                    <li>Realidade aumentada integrando produtos físicos</li>
+                    <li>Dashboard para pais/educadores</li>
+                </ul>
+            </div>
+
+            <h3>Diferenciais Competitivos</h3>
+            <div class="grid">
+                <div class="metric">
+                    <h4>Fundamentação Científica</h4>
+                    <p style="margin-top: 10px;">Baseado em neurociência comportamental e psicopedagogia</p>
+                </div>
+                <div class="metric">
+                    <h4>Experiência Híbrida</h4>
+                    <p style="margin-top: 10px;">Produtos físicos + digitais integrados via AR</p>
+                </div>
+                <div class="metric">
+                    <h4>Temática Única</h4>
+                    <p style="margin-top: 10px;">Cavalos como elemento terapêutico e motivacional</p>
+                </div>
+            </div>
+
+            <h3>Projeções Financeiras (36 meses)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Período</th>
+                    <th>Receita Estimada</th>
+                    <th>Custos Operacionais</th>
+                    <th>Lucro Líquido</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Ano 1</td>
+                    <td>R$ 180.000</td>
+                    <td>R$ 220.000</td>
+                    <td style="color: #d32f2f;">-R$ 40.000</td>
+                </tr>
+                <tr>
+                    <td>Ano 2</td>
+                    <td>R$ 665.000</td>
+                    <td>R$ 581.000</td>
+                    <td style="color: #388e3c;">R$ 84.000</td>
+                </tr>
+                <tr>
+                    <td>Ano 3</td>
+                    <td>R$ 1.591.000</td>
+                    <td>R$ 1.357.000</td>
+                    <td style="color: #388e3c;">R$ 234.000</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Investimento Necessário</h3>
+            <div class="card">
+                <p><strong>Capital Inicial:</strong> R$ 150.000</p>
+                <ul>
+                    <li>Desenvolvimento de produtos: R$ 40.000</li>
+                    <li>Desenvolvimento de software: R$ 50.000</li>
+                    <li>Marketing e branding: R$ 30.000</li>
+                    <li>Estoque inicial: R$ 20.000</li>
+                    <li>Reserva operacional: R$ 10.000</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ANÁLISE DE MERCADO -->
+        <div id="analise" class="section">
+            <h2>📊 Análise de Mercado</h2>
+
+            <h3>Tamanho do Mercado</h3>
+            <div class="grid">
+                <div class="metric">
+                    <h4>Crianças com TDAH no Brasil</h4>
+                    <div class="value">2,5M</div>
+                    <p>Aproximadamente 5-8% das crianças em idade escolar</p>
+                </div>
+                <div class="metric">
+                    <h4>Mercado EdTech Brasil</h4>
+                    <div class="value">R$ 3,2B</div>
+                    <p>Crescimento anual de 25%</p>
+                </div>
+                <div class="metric">
+                    <h4>Mercado Global de TDAH</h4>
+                    <div class="value">US$ 21B</div>
+                    <p>Projeção para 2027</p>
+                </div>
+            </div>
+
+            <h3>Público-Alvo</h3>
+            
+            <h4>Primário</h4>
+            <div class="card">
+                <p><strong>Pais de crianças com TDAH (4-12 anos)</strong></p>
+                <ul>
+                    <li>Renda familiar: R$ 5.000 - R$ 20.000</li>
+                    <li>Classe B e C</li>
+                    <li>Residentes em capitais e cidades médias</li>
+                    <li>Buscam alternativas às terapias tradicionais</li>
+                    <li>Engajados digitalmente</li>
+                    <li>Valorizam educação baseada em evidências</li>
+                </ul>
+            </div>
+
+            <h4>Secundário</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>Escolas particulares</strong> com proposta inclusiva (licenciamento institucional)</li>
+                    <li><strong>Clínicas de psicopedagogia</strong> e neuropsicologia</li>
+                    <li><strong>Centros de equoterapia</strong> (material complementar)</li>
+                    <li><strong>Psicólogos e terapeutas</strong> especializados em TDAH</li>
+                </ul>
+            </div>
+
+            <h3>Análise da Concorrência</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Concorrente</th>
+                    <th>Tipo</th>
+                    <th>Pontos Fortes</th>
+                    <th>Pontos Fracos</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Apps genéricos de educação infantil</td>
+                    <td>Indireto</td>
+                    <td>Grande base de usuários, investimento alto</td>
+                    <td>Não especializado em TDAH, sem produtos físicos</td>
+                </tr>
+                <tr>
+                    <td>Materiais pedagógicos tradicionais</td>
+                    <td>Indireto</td>
+                    <td>Rede de distribuição estabelecida</td>
+                    <td>Sem componente digital, não adaptativo</td>
+                </tr>
+                <tr>
+                    <td>Equoterapia</td>
+                    <td>Substituto</td>
+                    <td>Comprovação terapêutica, experiência real</td>
+                    <td>Alto custo, baixa acessibilidade, sem continuidade em casa</td>
+                </tr>
+                <tr>
+                    <td>Jogos educativos gerais</td>
+                    <td>Indireto</td>
+                    <td>Gamificação, engajamento</td>
+                    <td>Não especializado, sem fundamento científico específico</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Posicionamento Estratégico</h3>
+            <div class="card">
+                <p><strong>Nicho único:</strong> Único produto brasileiro que combina:</p>
+                <ul>
+                    <li>✓ Temática equestre terapêutica</li>
+                    <li>✓ Fundamentação em neurociência comportamental</li>
+                    <li>✓ Integração físico-digital via AR</li>
+                    <li>✓ Especialização em TDAH</li>
+                    <li>✓ Criado por profissional com tripla expertise</li>
+                </ul>
+            </div>
+
+            <h3>Tendências de Mercado</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>Aumento de diagnósticos:</strong> Maior conscientização sobre TDAH</li>
+                    <li><strong>EdTech em expansão:</strong> Aceleração pós-pandemia</li>
+                    <li><strong>Parentalidade informada:</strong> Pais buscam recursos baseados em ciência</li>
+                    <li><strong>Educação inclusiva:</strong> Legislação incentiva inclusão</li>
+                    <li><strong>Gamificação terapêutica:</strong> Validação científica crescente</li>
+                    <li><strong>Realidade aumentada:</strong> Acessível via smartphones</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PRODUTOS E SERVIÇOS -->
+        <div id="produtos" class="section">
+            <h2>🎯 Produtos e Serviços</h2>
+
+            <h3>Linha de Produtos Físicos</h3>
+
+            <div class="card">
+                <h4>1. Kit de Regulação Sensorial "Cavalinho Calmo"</h4>
+                <p><strong>Preço:</strong> R$ 149,90</p>
+                <p><strong>Componentes:</strong></p>
+                <ul>
+                    <li>Pelúcia de cavalo com texturas variadas (crina de lã, cauda de cetim)</li>
+                    <li>10 cartões de respiração com ritmo de galope ilustrado</li>
+                    <li>Pulseira sensorial com "rédeas" de tecido</li>
+                    <li>Guia para pais (impresso + QR code para vídeos)</li>
+                </ul>
+                <p><strong>Benefícios neurológicos:</strong> Estimulação proprioceptiva, ancoragem sensorial, técnicas de grounding para crises de desatenção/hiperatividade</p>
+                <p><strong>Custo de produção:</strong> R$ 42,00 | <strong>Margem:</strong> 72%</p>
+            </div>
+
+            <div class="card">
+                <h4>2. Jogo de Tabuleiro "Corrida dos Pôneis"</h4>
+                <p><strong>Preço:</strong> R$ 89,90</p>
+                <p><strong>Componentes:</strong></p>
+                <ul>
+                    <li>Tabuleiro dobrável 40x40cm com trilha de obstáculos</li>
+                    <li>4 peões em forma de cavalo</li>
+                    <li>60 cartas de desafio (atenção, memória, controle inibitório)</li>
+                    <li>Dado especial com símbolos</li>
+                    <li>Sistema de recompensas (ferraduras colecionáveis)</li>
+                </ul>
+                <p><strong>Mecânica adaptada ao TDAH:</strong> Turnos curtos (2-3 min), feedback imediato, pausas ativas obrigatórias</p>
+                <p><strong>Custo de produção:</strong> R$ 28,00 | <strong>Margem:</strong> 69%</p>
+            </div>
+
+            <div class="card">
+                <h4>3. Caderno Interativo "Diário do Cavaleiro"</h4>
+                <p><strong>Preço:</strong> R$ 59,90</p>
+                <p><strong>Especificações:</strong></p>
+                <ul>
+                    <li>80 páginas com atividades progressivas</li>
+                    <li>15 QR codes linkando conteúdo digital exclusivo</li>
+                    <li>Exercícios de grafomotricidade temáticos</li>
+                    <li>Páginas de AR para animações 3D</li>
+                    <li>Sistema de adesivos de recompensa</li>
+                </ul>
+                <p><strong>Custo de produção:</strong> R$ 18,00 | <strong>Margem:</strong> 70%</p>
+            </div>
+
+            <div class="card">
+                <h4>4. Quebra-Cabeças Progressivos (Set de 4)</h4>
+                <p><strong>Preço:</strong> R$ 79,90</p>
+                <p><strong>Níveis:</strong> 12, 24, 48, 100 peças</p>
+                <p><strong>Diferencial:</strong> Peças com encaixe sensorial (clique satisfatório), imagens sequenciais do cavalo em movimento</p>
+                <p><strong>Custo de produção:</strong> R$ 24,00 | <strong>Margem:</strong> 70%</p>
+            </div>
+
+            <div class="card">
+                <h4>5. Cards de Rotina Visual</h4>
+                <p><strong>Preço:</strong> R$ 44,90</p>
+                <p><strong>Conteúdo:</strong> 30 cards magnéticos + quadro metálico 30x40cm</p>
+                <p><strong>Ilustrações:</strong> Cavalo realizando atividades diárias (acordar, escovar dentes, etc.)</p>
+                <p><strong>Custo de produção:</strong> R$ 15,00 | <strong>Margem:</strong> 67%</p>
+            </div>
+
+            <h3>Plataforma Digital "Haras Virtual"</h3>
+
+            <div class="card">
+                <h4>Modelo de Assinatura</h4>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Plano</th>
+                        <th>Preço Mensal</th>
+                        <th>Características</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Gratuito</td>
+                        <td>R$ 0</td>
+                        <td>3 mini-jogos, 1 cavalo virtual básico, anúncios</td>
+                    </tr>
+                    <tr>
+                        <td>Premium</td>
+                        <td>R$ 29,90</td>
+                        <td>Todos os jogos, customização completa, sem anúncios, conteúdo mensal novo, dashboard pais</td>
+                    </tr>
+                    <tr>
+                        <td>Família</td>
+                        <td>R$ 49,90</td>
+                        <td>Até 4 perfis de crianças, relatórios detalhados, sessões com psicopedagoga (1x/trimestre)</td>
+                    </tr>
+                    <tr>
+                        <td>Vitalício</td>
+                        <td>R$ 397 (único)</td>
+                        <td>Todos os recursos + futuras atualizações</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Funcionalidades do App</h4>
+            <div class="card">
+                <p><strong>Para Crianças:</strong></p>
+                <ul>
+                    <li><strong>Haras Virtual:</strong> Customização do cavalo, expansão do ambiente</li>
+                    <li><strong>Mini-jogos educativos:</strong> 5-10 minutos cada
+                        <ul>
+                            <li>Matemática: Corrida de obstáculos (contagem, sequências)</li>
+                            <li>Alfabetização: Montagem de palavras com ferraduras</li>
+                            <li>Memória: Jogo dos pares com equipamentos equestres</li>
+                            <li>Atenção sustentada: Cuidar do cavalo (ritmo, pausas)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Momento Manada:</strong> 3-5 min de mindfulness guiado</li>
+                    <li><strong>Realidade Aumentada:</strong> Escaneamento de produtos físicos</li>
+                    <li><strong>Recompensas:</strong> Comida, acessórios, decorações para o haras</li>
+                </ul>
+
+                <p><strong>Para Pais/Educadores:</strong></p>
+                <ul>
+                    <li>Dashboard com tempo de uso, atividades completadas</li>
+                    <li>Gráficos de progresso por área (atenção, autorregulação, etc.)</li>
+                    <li>Biblioteca de vídeos sobre TDAH (neuroeducação)</li>
+                    <li>Sugestões personalizadas baseadas no desempenho</li>
+                    <li>Comunidade para troca de experiências</li>
+                </ul>
+            </div>
+
+            <h3>Pacotes Institucionais</h3>
+            <div class="card">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Tipo de Instituição</th>
+                        <th>Investimento</th>
+                        <th>Benefícios</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Escola (até 50 alunos)</td>
+                        <td>R$ 2.500/ano</td>
+                        <td>Licenças ilimitadas, treinamento docente (4h), material pedagógico, suporte prioritário</td>
+                    </tr>
+                    <tr>
+                        <td>Clínica (até 20 pacientes)</td>
+                        <td>R$ 1.200/ano</td>
+                        <td>Licenças múltiplas, relatórios terapêuticos, consultoria trimestral</td>
+                    </tr>
+                    <tr>
+                        <td>Centro de Equoterapia</td>
+                        <td>R$ 800/ano</td>
+                        <td>Material complementar digital, co-branding permitido</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PLANO DE MARKETING -->
+        <div id="marketing" class="section">
+            <h2>📢 Plano de Marketing</h2>
+
+            <h3>Estratégia de Posicionamento</h3>
+            <div class="card">
+                <p><strong>Mensagem Central:</strong> "Transformando desafios em galopes de conquista"</p>
+                <p><strong>Proposta Única:</strong> O único ecossistema brasileiro de aprendizagem para TDAH que combina produtos físicos, tecnologia digital e fundamentação científica, através da magia terapêutica dos cavalos</p>
+            </div>
+
+            <h3>Estratégia de Lançamento (12 meses)</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Fase 1: Pré-Lançamento (Meses 1-3)</h4>
+                    <p><strong>Objetivo:</strong> Validação e construção de audiência</p>
+                    <ul>
+                        <li>Criar perfis nas redes sociais (Instagram, TikTok, YouTube)</li>
+                        <li>Série de conteúdo "Entendendo o TDAH" (3 vídeos/semana)</li>
+                        <li>Grupo fechado de beta testers (30 famílias)</li>
+                        <li>Webinários gratuitos sobre TDAH (1x/mês)</li>
+                        <li>Landing page para captura de emails</li>
+                        <li><strong>Meta:</strong> 5.000 seguidores, 800 emails</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Fase 2: Campanha de Crowdfunding (Mês 4)</h4>
+                    <p><strong>Plataforma:</strong> Catarse</p>
+                    <p><strong>Meta:</strong> R$ 80.000</p>
+                    <ul>
+                        <li>Recompensas early-bird com 30% desconto</li>
+                        <li>Stretch goals com produtos exclusivos</li>
+                        <li>Vídeo emocional com depoimentos de beta testers</li>
+                        <li>Cobertura em blogs de maternidade e TDAH</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Fase 3: Lançamento Oficial (Meses 5-6)</h4>
+                    <ul>
+                        <li>Envio de kits para apoiadores do crowdfunding</li>
+                        <li>Abertura de e-commerce próprio</li>
+                        <li>Campanha paga em Meta Ads e Google Ads (R$ 10.000/mês)</li>
+                        <li>Parcerias com 5 influenciadores de maternidade</li>
+                        <li>Press release para mídia especializada</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Fase 4: Expansão (Meses 7-12)</h4>
+                    <ul>
+                        <li>Parcerias com marketplaces (Mercado Livre, Amazon)</li>
+                        <li>Programa de afiliados (15% comissão)</li>
+                        <li>Participação em feiras de educação</li>
+                        <li>Expansão do time comercial para B2B</li>
+                        <li>Início de vendas institucionais</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Canais de Marketing</h3>
+
+            <h4>Marketing de Conteúdo (Inbound)</h4>
+            <div class="card">
+                <p><strong>Instagram (@equiaprender)</strong></p>
+                <ul>
+                    <li>3 posts/semana: dicas práticas sobre TDAH</li>
+                    <li>5 stories/dia: bastidores, depoimentos, educação</li>
+                    <li>2 reels/semana: conteúdo viral sobre neurodiversidade</li>
+                    <li>Lives mensais com especialistas</li>
+                </ul>
+
+                <p><strong>YouTube</strong></p>
+                <ul>
+                    <li>Série "Meu Filho Tem TDAH, e Agora?" (10 episódios)</li>
+                    <li>Tutoriais de uso dos produtos</li>
+                    <li>Documentário sobre o processo de criação</li>
+                    <li>Entrevistas com neuropediatras, psicopedagogos</li>
+                </ul>
+
+                <p><strong>Blog/SEO</strong></p>
+                <ul>
+                    <li>2 artigos/semana otimizados para SEO</li>
+                    <li>Palavras-chave: "TDAH em crianças", "como ajudar criança com TDAH", "jogos educativos TDAH"</li>
+                    <li>Guest posts em blogs parceiros</li>
+                </ul>
+
+                <p><strong>TikTok</strong></p>
+                <ul>
+                    <li>Conteúdo rápido e educativo (30-60s)</li>
+                    <li>Desafios e trends adaptados ao tema</li>
+                    <li>Depoimentos curtos de pais</li>
+                </ul>
+            </div>
+
+            <h4>Marketing Pago (Outbound)</h4>
+            <div class="card">
+                <p><strong>Meta Ads (Instagram/Facebook)</strong></p>
+                <ul>
+                    <li>Segmentação: Pais 28-45 anos, interesse em educação infantil, TDAH, maternidade consciente</li>
+                    <li>Criativos: Vídeos curtos (15s) mostrando produtos em ação</li>
+                    <li>Budget: R$ 6.000/mês (Ano 1)</li>
+                    <li>ROAS esperado: 3:1</li>
+                </ul>
+
+                <p><strong>Google Ads</strong></p>
+                <ul>
+                    <li>Campanhas de busca: palavras-chave de intenção alta</li>
+                    <li>Google Shopping para produtos físicos</li>
+                    <li>Remarketing para visitantes do site</li>
+                    <li>Budget: R$ 4.000/mês</li>
+                </ul>
+            </div>
+
+            <h4>Parcerias Estratégicas</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>Influenciadores:</strong> 10 micro-influenciadores (20-100k seguidores) de maternidade atípica</li>
+                    <li><strong>Associações:</strong> ABDA (Associação Brasileira do Déficit de Atenção)</li>
+                    <li><strong>Centros de equoterapia:</strong> Co-marketing e indicação cruzada</li>
+                    <li><strong>Escolas:</strong> Palestras gratuitas em troca de divulgação</li>
+                    <li><strong>Clínicas:</strong> Material de apoio com branding compartilhado</li>
+                </ul>
+            </div>
+
+            <h3>Métricas de Sucesso (KPIs)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Ano 1</th>
+                    <th>Ano 2</th>
+                    <th>Ano 3</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Seguidores Instagram</td>
+                    <td>15.000</td>
+                    <td>50.000</td>
+                    <td>120.000</td>
+                </tr>
+                <tr>
+                    <td>Taxa de conversão site</td>
+                    <td>2,5%</td>
+                    <td>3,5%</td>
+                    <td>4,5%</td>
+                </tr>
+                <tr>
+                    <td>CAC (Custo Aquisição Cliente)</td>
+                    <td>R$ 85</td>
+                    <td>R$ 65</td>
+                    <td>R$ 50</td>
+                </tr>
+                <tr>
+                    <td>LTV (Lifetime Value)</td>
+                    <td>R$ 320</td>
+                    <td>R$ 450</td>
+                    <td>R$ 580</td>
+                </tr>
+                <tr>
+                    <td>Assinantes Premium</td>
+                    <td>300</td>
+                    <td>1.200</td>
+                    <td>3.500</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PLANO FINANCEIRO -->
+        <div id="financeiro" class="section">
+            <h2>💰 Plano Financeiro</h2>
+
+            <h3>Investimento Inicial</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Valor</th>
+                    <th>Detalhamento</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Desenvolvimento de Produtos Físicos</td>
+                    <td>R$ 40.000</td>
+                    <td>Design, prototipagem, moldes, testes</td>
+                </tr>
+                <tr>
+                    <td>Desenvolvimento de Software</td>
+                    <td>R$ 50.000</td>
+                    <td>App iOS/Android, backend, AR, dashboard</td>
+                </tr>
+                <tr>
+                    <td>Marketing e Branding</td>
+                    <td>R$ 30.000</td>
+                    <td>Logo, identidade visual, site, campanha pré-lançamento</td>
+                </tr>
+                <tr>
+                    <td>Estoque Inicial</td>
+                    <td>R$ 20.000</td>
+                    <td>Produção de 200 unidades de cada produto</td>
+                </tr>
+                <tr>
+                    <td>Legalização e Infraestrutura</td>
+                    <td>R$ 5.000</td>
+                    <td>CNPJ, registro de marca, contrato social</td>
+                </tr>
+                <tr>
+                    <td>Reserva Operacional</td>
+                    <td>R$ 5.000</td>
+                    <td>Imprevistos e capital de giro</td>
+                </tr>
+                <tr style="background: #f0f0f0; font-weight: bold;">
+                    <td>TOTAL</td>
+                    <td>R$ 150.000</td>
+                    <td></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Fontes de Financiamento</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>Capital próprio:</strong> R$ 50.000 (33%)</li>
+                    <li><strong>Crowdfunding (Catarse):</strong> R$ 80.000 (53%) - Meta: 400 apoiadores com ticket médio R$ 200</li>
+                    <li><strong>Programa de aceleração/edital:</strong> R$ 20.000 (14%) - Ex: Artemisia, Startup Brasil</li>
+                </ul>
+            </div>
+
+            <h3>Projeção de Receitas (36 meses)</h3>
+            
+            <h4>Ano 1 - Lançamento e Validação</h4>
+            <table>
+                <thead>
+                <tr>
+                    <th>Fonte de Receita</th>
+                    <th>Unidades/Assinantes</th>
+                    <th>Receita Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Produtos Físicos (venda direta)</td>
+                    <td>800 kits vendidos</td>
+                    <td>R$ 95.000</td>
+                </tr>
+                <tr>
+                    <td>Assinaturas Premium (média 200/mês)</td>
+                    <td>200 x R$ 29,90 x 8 meses</td>
+                    <td>R$ 48.000</td>
+                </tr>
+                <tr>
+                    <td>Vendas Vitalícias</td>
+                    <td>80 licenças</td>
+                    <td>R$ 32.000</td>
+                </tr>
+                <tr>
+                    <td>B2B (2 escolas)</td>
+                    <td>2 contratos</td>
+                    <td>R$ 5.000</td>
+                </tr>
+                <tr style="background: #f0f0f0; font-weight: bold;">
+                    <td>TOTAL ANO 1</td>
+                    <td></td>
+                    <td>R$ 180.000</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h4>Ano 2 - Crescimento</h4>
+            <table>
+                <thead>
+                <tr>
+                    <th>Fonte de Receita</th>
+                    <th>Unidades/Assinantes</th>
+                    <th>Receita Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Produtos Físicos</td>
+                    <td>2.400 kits</td>
+                    <td>R$ 285.000</td>
+                </tr>
+                <tr>
+                    <td>Assinaturas Premium (média 800/mês)</td>
+                    <td>800 x R$ 29,90 x 12 meses</td>
+                    <td>R$ 287.000</td>
+                </tr>
+                <tr>
+                    <td>Vendas Vitalícias</td>
+                    <td>180 licenças</td>
+                    <td>R$ 71.000</td>
+                </tr>
+                <tr>
+                    <td>B2B (10 instituições)</td>
+                    <td>8 escolas + 2 clínicas</td>
+                    <td>R$ 22.000</td>
+                </tr>
+                <tr style="background: #f0f0f0; font-weight: bold;">
+                    <td>TOTAL ANO 2</td>
+                    <td></td>
+                    <td>R$ 665.000</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h4>Ano 3 - Consolidação</h4>
+            <table>
+                <thead>
+                <tr>
+                    <th>Fonte de Receita</th>
+                    <th>Unidades/Assinantes</th>
+                    <th>Receita Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Produtos Físicos</td>
+                    <td>5.500 kits</td>
+                    <td>R$ 650.000</td>
+                </tr>
+                <tr>
+                    <td>Assinaturas Premium (média 2.000/mês)</td>
+                    <td>2.000 x R$ 29,90 x 12 meses</td>
+                    <td>R$ 717.000</td>
+                </tr>
+                <tr>
+                    <td>Vendas Vitalícias</td>
+                    <td>400 licenças</td>
+                    <td>R$ 159.000</td>
+                </tr>
+                <tr>
+                    <td>B2B (30 instituições)</td>
+                    <td>25 escolas + 5 clínicas</td>
+                    <td>R$ 65.000</td>
+                </tr>
+                <tr style="background: #f0f0f0; font-weight: bold;">
+                    <td>TOTAL ANO 3</td>
+                    <td></td>
+                    <td>R$ 1.591.000</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Projeção de Custos</h3>
+            
+            <h4>Custos Fixos Mensais</h4>
+            <table>
+                <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Ano 1</th>
+                    <th>Ano 2</th>
+                    <th>Ano 3</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Salários (time inicial: fundadora + dev + designer)</td>
+                    <td>R$ 8.000</td>
+                    <td>R$ 18.000</td>
+                    <td>R$ 35.000</td>
+                </tr>
+                <tr>
+                    <td>Infraestrutura (cloud, ferramentas)</td>
+                    <td>R$ 1.500</td>
+                    <td>R$ 3.000</td>
+                    <td>R$ 5.000</td>
+                </tr>
+                <tr>
+                    <td>Marketing Digital</td>
+                    <td>R$ 5.000</td>
+                    <td>R$ 10.000</td>
+                    <td>R$ 15.000</td>
+                </tr>
+                <tr>
+                    <td>Escritório/Coworking</td>
+                    <td>R$ 800</td>
+                    <td>R$ 2.000</td>
+                    <td>R$ 4.000</td>
+                </tr>
+                <tr>
+                    <td>Logística e Fulfillment</td>
+                    <td>R$ 2.000</td>
+                    <td>R$ 5.000</td>
+                    <td>R$ 10.000</td>
+                </tr>
+                <tr style="background: #f0f0f0; font-weight: bold;">
+                    <td>TOTAL MENSAL</td>
+                    <td>R$ 17.300</td>
+                    <td>R$ 38.000</td>
+                    <td>R$ 69.000</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h4>Custos Variáveis (% da receita)</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>Custo dos Produtos Vendidos (CPV):</strong> 30% da receita de produtos físicos</li>
+                    <li><strong>Taxas de pagamento:</strong> 5% da receita total</li>
+                    <li><strong>Comissões de afiliados:</strong> 15% sobre vendas por afiliados (10% da receita total)</li>
+                    <li><strong>Impostos (Simples Nacional):</strong> 6% da receita</li>
+                </ul>
+            </div>
+
+            <h3>DRE Projetado (Demonstração de Resultados)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Ano 1</th>
+                    <th>Ano 2</th>
+                    <th>Ano 3</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><strong>Receita Bruta</strong></td>
+                    <td>R$ 180.000</td>
+                    <td>R$ 665.000</td>
+                    <td>R$ 1.591.000</td>
+                </tr>
+                <tr>
+                    <td>(-) Impostos (6%)</td>
+                    <td>R$ 10.800</td>
+                    <td>R$ 39.900</td>
+                    <td>R$ 95.460</td>
+                </tr>
+                <tr>
+                    <td><strong>Receita Líquida</strong></td>
+                    <td>R$ 169.200</td>
+                    <td>R$ 625.100</td>
+                    <td>R$ 1.495.540</td>
+                </tr>
+                <tr>
+                    <td>(-) CPV (30% produtos físicos)</td>
+                    <td>R$ 28.500</td>
+                    <td>R$ 85.500</td>
+                    <td>R$ 195.000</td>
+                </tr>
+                <tr>
+                    <td>(-) Custos Fixos</td>
+                    <td>R$ 138.400</td>
+                    <td>R$ 456.000</td>
+                    <td>R$ 828.000</td>
+                </tr>
+                <tr>
+                    <td>(-) Custos Variáveis (taxas, comissões)</td>
+                    <td>R$ 27.000</td>
+                    <td>R$ 99.750</td>
+                    <td>R$ 238.650</td>
+                </tr>
+                <tr style="background: #f0f0f0; font-weight: bold;">
+                    <td>Lucro Líquido</td>
+                    <td style="color: #d32f2f;">-R$ 24.700</td>
+                    <td style="color: #388e3c;">R$ 83.850</td>
+                    <td style="color: #388e3c;">R$ 233.890</td>
+                </tr>
+                <tr>
+                    <td><strong>Margem Líquida</strong></td>
+                    <td>-13,7%</td>
+                    <td>12,6%</td>
+                    <td>14,7%</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="card">
+                <p><strong>Análise:</strong> Prejuízo esperado no Ano 1 (fase de investimento e validação). Break-even projetado para o 15º mês. Margem líquida saudável a partir do Ano 2, com crescimento consistente.</p>
+            </div>
+
+            <h3>Fluxo de Caixa - Ano 1 (resumido)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Trimestre</th>
+                    <th>Entradas</th>
+                    <th>Saídas</th>
+                    <th>Saldo</th>
+                    <th>Saldo Acumulado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Q1</td>
+                    <td>R$ 80.000 (crowdfunding)</td>
+                    <td>R$ 100.000</td>
+                    <td>-R$ 20.000</td>
+                    <td>R$ 130.000</td>
+                </tr>
+                <tr>
+                    <td>Q2</td>
+                    <td>R$ 25.000</td>
+                    <td>R$ 65.000</td>
+                    <td>-R$ 40.000</td>
+                    <td>R$ 90.000</td>
+                </tr>
+                <tr>
+                    <td>Q3</td>
+                    <td>R$ 50.000</td>
+                    <td>R$ 60.000</td>
+                    <td>-R$ 10.000</td>
+                    <td>R$ 80.000</td>
+                </tr>
+                <tr>
+                    <td>Q4</td>
+                    <td>R$ 105.000</td>
+                    <td>R$ 75.000</td>
+                    <td>R$ 30.000</td>
+                    <td>R$ 110.000</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Indicadores-Chave</h3>
+            <div class="grid">
+                <div class="metric">
+                    <h4>Break-Even Point</h4>
+                    <div class="value">Mês 15</div>
+                    <p>Ponto de equilíbrio operacional</p>
+                </div>
+                <div class="metric">
+                    <h4>ROI (3 anos)</h4>
+                    <div class="value">195%</div>
+                    <p>Retorno sobre investimento inicial</p>
+                </div>
+                <div class="metric">
+                    <h4>Payback</h4>
+                    <div class="value">22 meses</div>
+                    <p>Recuperação do investimento</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIREFRAMES -->
+        <div id="wireframes" class="section">
+            <h2>🎨 Wireframes da Plataforma Digital</h2>
+
+            <div class="wireframe">
+                <h3>1. Tela de Login / Onboarding</h3>
+                <div class="wireframe-screen">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="width: 100px; height: 100px; background: #667eea; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3em;">🐴</div>
+                        <h3 style="color: #764ba2;">Bem-vindo ao Haras Virtual!</h3>
+                        <p style="margin: 15px 0;">Crie seu perfil e comece sua jornada equestre</p>
+                        <div style="margin: 20px 0;">
+                            <input type="text" placeholder="Nome da criança" style="width: 80%; padding: 12px; margin: 8px 0; border: 2px solid #667eea; border-radius: 8px; font-size: 1em;">
+                            <input type="number" placeholder="Idade" style="width: 80%; padding: 12px; margin: 8px 0; border: 2px solid #667eea; border-radius: 8px; font-size: 1em;">
+                        </div>
+                        <button style="background: #667eea; color: white; padding: 12px 40px; border: none; border-radius: 25px; font-size: 1.1em; cursor: pointer;">Começar Aventura!</button>
+                    </div>
+                </div>
+                <p><strong>Funcionalidades:</strong></p>
+                <ul>
+                    <li>Cadastro simplificado (nome + idade)</li>
+                    <li>Opção de login com Google para pais</li>
+                    <li>Tutorial interativo de 2 minutos</li>
+                    <li>Escolha do primeiro cavalo virtual</li>
+                </ul>
+            </div>
+
+            <div class="wireframe">
+                <h3>2. Tela Principal - Haras Virtual</h3>
+                <div class="wireframe-screen">
+                    <div style="background: linear-gradient(180deg, #87ceeb 0%, #90ee90 100%); padding: 20px; border-radius: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <div style="background: white; padding: 10px 20px; border-radius: 20px;">
+                                <strong>⭐ 250 moedas</strong>
+                            </div>
+                            <div style="background: white; padding: 10px 20px; border-radius: 20px;">
+                                <strong>🏆 Nível 5</strong>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin: 30px 0;">
+                            <div style="font-size: 6em;">🐴</div>
+                            <p style="background: white; display: inline-block; padding: 8px 16px; border-radius: 15px; margin-top: 10px;"><strong>Trovão</strong> - Seu cavalo</p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px;">
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">🍎 Alimentar</button>
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">🧼 Limpar</button>
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">🎮 Jogar</button>
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">👕 Personalizar</button>
+                        </div>
+                    </div>
+                </div>
+                <p><strong>Funcionalidades:</strong></p>
+                <ul>
+                    <li>Visualização do cavalo virtual animado</li>
+                    <li>Sistema de moedas (ganhas completando atividades)</li>
+                    <li>Barras de status: fome, limpeza, felicidade</li>
+                    <li>Acesso rápido aos mini-jogos</li>
+                    <li>Notificação gentil quando o cavalo precisa de cuidados</li>
+                </ul>
+            </div>
+
+            <div class="wireframe">
+                <h3>3. Menu de Mini-Jogos Educativos</h
