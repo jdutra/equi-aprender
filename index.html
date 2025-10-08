@@ -78,6 +78,7 @@
 
         nav button.active {
             background: #764ba2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
 
         .section {
@@ -97,11 +98,6 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
         }
 
         h2 {
@@ -136,7 +132,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
             margin: 20px 0;
         }
@@ -165,14 +161,6 @@
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
-            overflow-x: auto;
-            display: block;
-        }
-
-        @media (min-width: 768px) {
-            table {
-                display: table;
-            }
         }
 
         th, td {
@@ -184,9 +172,10 @@
         th {
             background: #667eea;
             color: white;
+            font-weight: 600;
         }
 
-        tr:hover {
+        tbody tr:hover {
             background: #f5f5f5;
         }
 
@@ -283,7 +272,7 @@
                 display: none;
             }
             .section {
-                display: block;
+                display: block !important;
                 page-break-after: always;
             }
         }
@@ -388,15 +377,15 @@
             <p style="margin-top: 10px; color: #666;">Business Plan Completo 2025-2027</p>
         </header>
 
-        <nav>
-            <button onclick="showSection('sumario')" class="active">Sumário Executivo</button>
-            <button onclick="showSection('analise')">Análise de Mercado</button>
-            <button onclick="showSection('produtos')">Produtos & Serviços</button>
-            <button onclick="showSection('marketing')">Marketing</button>
-            <button onclick="showSection('financeiro')">Plano Financeiro</button>
-            <button onclick="showSection('wireframes')">Wireframes</button>
-            <button onclick="showSection('entrevistas')">Script de Entrevistas</button>
-            <button onclick="showSection('cronograma')">Cronograma Técnico</button>
+        <nav id="navigation">
+            <button data-section="sumario" class="nav-btn active">Sumário Executivo</button>
+            <button data-section="analise" class="nav-btn">Análise de Mercado</button>
+            <button data-section="produtos" class="nav-btn">Produtos & Serviços</button>
+            <button data-section="marketing" class="nav-btn">Marketing</button>
+            <button data-section="financeiro" class="nav-btn">Plano Financeiro</button>
+            <button data-section="wireframes" class="nav-btn">Wireframes</button>
+            <button data-section="entrevistas" class="nav-btn">Script de Entrevistas</button>
+            <button data-section="cronograma" class="nav-btn">Cronograma Técnico</button>
         </nav>
 
         <button class="btn-print" onclick="window.print()">📄 Imprimir Business Plan</button>
@@ -474,20 +463,20 @@
                 <tr>
                     <td>Ano 1</td>
                     <td>R$ 180.000</td>
-                    <td>R$ 220.000</td>
-                    <td style="color: #d32f2f;">-R$ 40.000</td>
+                    <td>R$ 204.700</td>
+                    <td style="color: #d32f2f;">-R$ 24.700</td>
                 </tr>
                 <tr>
                     <td>Ano 2</td>
                     <td>R$ 665.000</td>
-                    <td>R$ 581.000</td>
-                    <td style="color: #388e3c;">R$ 84.000</td>
+                    <td>R$ 581.150</td>
+                    <td style="color: #388e3c;">R$ 83.850</td>
                 </tr>
                 <tr>
                     <td>Ano 3</td>
                     <td>R$ 1.591.000</td>
-                    <td>R$ 1.357.000</td>
-                    <td style="color: #388e3c;">R$ 234.000</td>
+                    <td>R$ 1.357.110</td>
+                    <td style="color: #388e3c;">R$ 233.890</td>
                 </tr>
                 </tbody>
             </table>
@@ -546,9 +535,9 @@
             <h4>Secundário</h4>
             <div class="card">
                 <ul>
-                    <li><strong>Escolas particulares</strong> com proposta inclusiva (licenciamento institucional)</li>
+                    <li><strong>Escolas particulares</strong> com proposta inclusiva</li>
                     <li><strong>Clínicas de psicopedagogia</strong> e neuropsicologia</li>
-                    <li><strong>Centros de equoterapia</strong> (material complementar)</li>
+                    <li><strong>Centros de equoterapia</strong></li>
                     <li><strong>Psicólogos e terapeutas</strong> especializados em TDAH</li>
                 </ul>
             </div>
@@ -565,35 +554,35 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Apps genéricos de educação infantil</td>
+                    <td>Apps educacionais genéricos</td>
                     <td>Indireto</td>
-                    <td>Grande base de usuários, investimento alto</td>
-                    <td>Não especializado em TDAH, sem produtos físicos</td>
+                    <td>Base grande, investimento alto</td>
+                    <td>Não especializado em TDAH</td>
                 </tr>
                 <tr>
                     <td>Materiais pedagógicos tradicionais</td>
                     <td>Indireto</td>
-                    <td>Rede de distribuição estabelecida</td>
-                    <td>Sem componente digital, não adaptativo</td>
+                    <td>Rede estabelecida</td>
+                    <td>Sem componente digital</td>
                 </tr>
                 <tr>
                     <td>Equoterapia</td>
                     <td>Substituto</td>
-                    <td>Comprovação terapêutica, experiência real</td>
-                    <td>Alto custo, baixa acessibilidade, sem continuidade em casa</td>
+                    <td>Comprovação terapêutica</td>
+                    <td>Alto custo, baixa acessibilidade</td>
                 </tr>
                 <tr>
                     <td>Jogos educativos gerais</td>
                     <td>Indireto</td>
-                    <td>Gamificação, engajamento</td>
-                    <td>Não especializado, sem fundamento científico específico</td>
+                    <td>Gamificação</td>
+                    <td>Não especializado para TDAH</td>
                 </tr>
                 </tbody>
             </table>
 
             <h3>Posicionamento Estratégico</h3>
             <div class="card">
-                <p><strong>Nicho único:</strong> Único produto brasileiro que combina:</p>
+                <p><strong>Nicho único - Único produto brasileiro que combina:</strong></p>
                 <ul>
                     <li>✓ Temática equestre terapêutica</li>
                     <li>✓ Fundamentação em neurociência comportamental</li>
@@ -624,72 +613,50 @@
 
             <div class="card">
                 <h4>1. Kit de Regulação Sensorial "Cavalinho Calmo"</h4>
-                <p><strong>Preço:</strong> R$ 149,90</p>
+                <p><strong>Preço:</strong> R$ 149,90 | <strong>Custo:</strong> R$ 42,00 | <strong>Margem:</strong> 72%</p>
                 <p><strong>Componentes:</strong></p>
                 <ul>
-                    <li>Pelúcia de cavalo com texturas variadas (crina de lã, cauda de cetim)</li>
-                    <li>10 cartões de respiração com ritmo de galope ilustrado</li>
-                    <li>Pulseira sensorial com "rédeas" de tecido</li>
-                    <li>Guia para pais (impresso + QR code para vídeos)</li>
+                    <li>Pelúcia de cavalo com texturas variadas</li>
+                    <li>10 cartões de respiração com ritmo de galope</li>
+                    <li>Pulseira sensorial com "rédeas"</li>
+                    <li>Guia para pais (impresso + QR code)</li>
                 </ul>
-                <p><strong>Benefícios neurológicos:</strong> Estimulação proprioceptiva, ancoragem sensorial, técnicas de grounding para crises de desatenção/hiperatividade</p>
-                <p><strong>Custo de produção:</strong> R$ 42,00 | <strong>Margem:</strong> 72%</p>
+                <p><strong>Benefícios:</strong> Estimulação proprioceptiva, ancoragem sensorial, técnicas de grounding</p>
             </div>
 
             <div class="card">
                 <h4>2. Jogo de Tabuleiro "Corrida dos Pôneis"</h4>
-                <p><strong>Preço:</strong> R$ 89,90</p>
+                <p><strong>Preço:</strong> R$ 89,90 | <strong>Custo:</strong> R$ 28,00 | <strong>Margem:</strong> 69%</p>
                 <p><strong>Componentes:</strong></p>
                 <ul>
-                    <li>Tabuleiro dobrável 40x40cm com trilha de obstáculos</li>
+                    <li>Tabuleiro dobrável 40x40cm</li>
                     <li>4 peões em forma de cavalo</li>
-                    <li>60 cartas de desafio (atenção, memória, controle inibitório)</li>
-                    <li>Dado especial com símbolos</li>
-                    <li>Sistema de recompensas (ferraduras colecionáveis)</li>
+                    <li>60 cartas de desafio</li>
+                    <li>Sistema de recompensas</li>
                 </ul>
-                <p><strong>Mecânica adaptada ao TDAH:</strong> Turnos curtos (2-3 min), feedback imediato, pausas ativas obrigatórias</p>
-                <p><strong>Custo de produção:</strong> R$ 28,00 | <strong>Margem:</strong> 69%</p>
+                <p><strong>Diferencial:</strong> Turnos curtos (2-3 min), feedback imediato, pausas ativas</p>
             </div>
 
             <div class="card">
                 <h4>3. Caderno Interativo "Diário do Cavaleiro"</h4>
-                <p><strong>Preço:</strong> R$ 59,90</p>
-                <p><strong>Especificações:</strong></p>
+                <p><strong>Preço:</strong> R$ 59,90 | <strong>Custo:</strong> R$ 18,00 | <strong>Margem:</strong> 70%</p>
                 <ul>
                     <li>80 páginas com atividades progressivas</li>
-                    <li>15 QR codes linkando conteúdo digital exclusivo</li>
-                    <li>Exercícios de grafomotricidade temáticos</li>
+                    <li>15 QR codes para conteúdo digital</li>
+                    <li>Exercícios de grafomotricidade</li>
                     <li>Páginas de AR para animações 3D</li>
-                    <li>Sistema de adesivos de recompensa</li>
                 </ul>
-                <p><strong>Custo de produção:</strong> R$ 18,00 | <strong>Margem:</strong> 70%</p>
-            </div>
-
-            <div class="card">
-                <h4>4. Quebra-Cabeças Progressivos (Set de 4)</h4>
-                <p><strong>Preço:</strong> R$ 79,90</p>
-                <p><strong>Níveis:</strong> 12, 24, 48, 100 peças</p>
-                <p><strong>Diferencial:</strong> Peças com encaixe sensorial (clique satisfatório), imagens sequenciais do cavalo em movimento</p>
-                <p><strong>Custo de produção:</strong> R$ 24,00 | <strong>Margem:</strong> 70%</p>
-            </div>
-
-            <div class="card">
-                <h4>5. Cards de Rotina Visual</h4>
-                <p><strong>Preço:</strong> R$ 44,90</p>
-                <p><strong>Conteúdo:</strong> 30 cards magnéticos + quadro metálico 30x40cm</p>
-                <p><strong>Ilustrações:</strong> Cavalo realizando atividades diárias (acordar, escovar dentes, etc.)</p>
-                <p><strong>Custo de produção:</strong> R$ 15,00 | <strong>Margem:</strong> 67%</p>
             </div>
 
             <h3>Plataforma Digital "Haras Virtual"</h3>
 
             <div class="card">
-                <h4>Modelo de Assinatura</h4>
+                <h4>Modelos de Assinatura</h4>
                 <table>
                     <thead>
                     <tr>
                         <th>Plano</th>
-                        <th>Preço Mensal</th>
+                        <th>Preço</th>
                         <th>Características</th>
                     </tr>
                     </thead>
@@ -697,22 +664,22 @@
                     <tr>
                         <td>Gratuito</td>
                         <td>R$ 0</td>
-                        <td>3 mini-jogos, 1 cavalo virtual básico, anúncios</td>
+                        <td>3 mini-jogos básicos</td>
                     </tr>
                     <tr>
                         <td>Premium</td>
-                        <td>R$ 29,90</td>
-                        <td>Todos os jogos, customização completa, sem anúncios, conteúdo mensal novo, dashboard pais</td>
+                        <td>R$ 29,90/mês</td>
+                        <td>Todos jogos + dashboard pais</td>
                     </tr>
                     <tr>
                         <td>Família</td>
-                        <td>R$ 49,90</td>
-                        <td>Até 4 perfis de crianças, relatórios detalhados, sessões com psicopedagoga (1x/trimestre)</td>
+                        <td>R$ 49,90/mês</td>
+                        <td>Até 4 perfis + consultoria</td>
                     </tr>
                     <tr>
                         <td>Vitalício</td>
-                        <td>R$ 397 (único)</td>
-                        <td>Todos os recursos + futuras atualizações</td>
+                        <td>R$ 397 único</td>
+                        <td>Acesso total permanente</td>
                     </tr>
                     </tbody>
                 </table>
@@ -722,59 +689,50 @@
             <div class="card">
                 <p><strong>Para Crianças:</strong></p>
                 <ul>
-                    <li><strong>Haras Virtual:</strong> Customização do cavalo, expansão do ambiente</li>
-                    <li><strong>Mini-jogos educativos:</strong> 5-10 minutos cada
-                        <ul>
-                            <li>Matemática: Corrida de obstáculos (contagem, sequências)</li>
-                            <li>Alfabetização: Montagem de palavras com ferraduras</li>
-                            <li>Memória: Jogo dos pares com equipamentos equestres</li>
-                            <li>Atenção sustentada: Cuidar do cavalo (ritmo, pausas)</li>
-                        </ul>
-                    </li>
-                    <li><strong>Momento Manada:</strong> 3-5 min de mindfulness guiado</li>
-                    <li><strong>Realidade Aumentada:</strong> Escaneamento de produtos físicos</li>
-                    <li><strong>Recompensas:</strong> Comida, acessórios, decorações para o haras</li>
+                    <li>Haras Virtual com cavalo customizável</li>
+                    <li>Mini-jogos educativos (5-10 min cada)</li>
+                    <li>Momento Manada (mindfulness 3-5 min)</li>
+                    <li>Realidade Aumentada</li>
+                    <li>Sistema de recompensas</li>
                 </ul>
 
                 <p><strong>Para Pais/Educadores:</strong></p>
                 <ul>
-                    <li>Dashboard com tempo de uso, atividades completadas</li>
-                    <li>Gráficos de progresso por área (atenção, autorregulação, etc.)</li>
-                    <li>Biblioteca de vídeos sobre TDAH (neuroeducação)</li>
-                    <li>Sugestões personalizadas baseadas no desempenho</li>
+                    <li>Dashboard com métricas de progresso</li>
+                    <li>Gráficos por área de desenvolvimento</li>
+                    <li>Biblioteca de vídeos sobre TDAH</li>
+                    <li>Sugestões personalizadas</li>
                     <li>Comunidade para troca de experiências</li>
                 </ul>
             </div>
 
-            <h3>Pacotes Institucionais</h3>
-            <div class="card">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Tipo de Instituição</th>
-                        <th>Investimento</th>
-                        <th>Benefícios</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>Escola (até 50 alunos)</td>
-                        <td>R$ 2.500/ano</td>
-                        <td>Licenças ilimitadas, treinamento docente (4h), material pedagógico, suporte prioritário</td>
-                    </tr>
-                    <tr>
-                        <td>Clínica (até 20 pacientes)</td>
-                        <td>R$ 1.200/ano</td>
-                        <td>Licenças múltiplas, relatórios terapêuticos, consultoria trimestral</td>
-                    </tr>
-                    <tr>
-                        <td>Centro de Equoterapia</td>
-                        <td>R$ 800/ano</td>
-                        <td>Material complementar digital, co-branding permitido</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+            <h3>Pacotes Institucionais (B2B)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Instituição</th>
+                    <th>Investimento Anual</th>
+                    <th>Benefícios</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Escola (até 50 alunos)</td>
+                    <td>R$ 2.500</td>
+                    <td>Licenças ilimitadas + treinamento</td>
+                </tr>
+                <tr>
+                    <td>Clínica (até 20 pacientes)</td>
+                    <td>R$ 1.200</td>
+                    <td>Relatórios terapêuticos + consultoria</td>
+                </tr>
+                <tr>
+                    <td>Centro de Equoterapia</td>
+                    <td>R$ 800</td>
+                    <td>Material complementar + co-branding</td>
+                </tr>
+                </tbody>
+            </table>
         </div>
 
         <!-- PLANO DE MARKETING -->
@@ -784,7 +742,7 @@
             <h3>Estratégia de Posicionamento</h3>
             <div class="card">
                 <p><strong>Mensagem Central:</strong> "Transformando desafios em galopes de conquista"</p>
-                <p><strong>Proposta Única:</strong> O único ecossistema brasileiro de aprendizagem para TDAH que combina produtos físicos, tecnologia digital e fundamentação científica, através da magia terapêutica dos cavalos</p>
+                <p><strong>Proposta Única:</strong> O único ecossistema brasileiro de aprendizagem para TDAH que combina produtos físicos, tecnologia digital e fundamentação científica</p>
             </div>
 
             <h3>Estratégia de Lançamento (12 meses)</h3>
@@ -794,113 +752,59 @@
                     <h4>Fase 1: Pré-Lançamento (Meses 1-3)</h4>
                     <p><strong>Objetivo:</strong> Validação e construção de audiência</p>
                     <ul>
-                        <li>Criar perfis nas redes sociais (Instagram, TikTok, YouTube)</li>
-                        <li>Série de conteúdo "Entendendo o TDAH" (3 vídeos/semana)</li>
-                        <li>Grupo fechado de beta testers (30 famílias)</li>
-                        <li>Webinários gratuitos sobre TDAH (1x/mês)</li>
-                        <li>Landing page para captura de emails</li>
+                        <li>Criar perfis nas redes sociais</li>
+                        <li>Série "Entendendo o TDAH" (3 vídeos/semana)</li>
+                        <li>Grupo de beta testers (30 famílias)</li>
+                        <li>Webinários gratuitos (1x/mês)</li>
                         <li><strong>Meta:</strong> 5.000 seguidores, 800 emails</li>
                     </ul>
                 </div>
 
                 <div class="timeline-item">
-                    <h4>Fase 2: Campanha de Crowdfunding (Mês 4)</h4>
-                    <p><strong>Plataforma:</strong> Catarse</p>
-                    <p><strong>Meta:</strong> R$ 80.000</p>
+                    <h4>Fase 2: Crowdfunding (Mês 4)</h4>
+                    <p><strong>Plataforma:</strong> Catarse | <strong>Meta:</strong> R$ 80.000</p>
                     <ul>
-                        <li>Recompensas early-bird com 30% desconto</li>
-                        <li>Stretch goals com produtos exclusivos</li>
-                        <li>Vídeo emocional com depoimentos de beta testers</li>
-                        <li>Cobertura em blogs de maternidade e TDAH</li>
+                        <li>Recompensas early-bird (30% desconto)</li>
+                        <li>Vídeo emocional com depoimentos</li>
+                        <li>Cobertura em blogs especializados</li>
                     </ul>
                 </div>
 
                 <div class="timeline-item">
                     <h4>Fase 3: Lançamento Oficial (Meses 5-6)</h4>
                     <ul>
-                        <li>Envio de kits para apoiadores do crowdfunding</li>
-                        <li>Abertura de e-commerce próprio</li>
-                        <li>Campanha paga em Meta Ads e Google Ads (R$ 10.000/mês)</li>
-                        <li>Parcerias com 5 influenciadores de maternidade</li>
-                        <li>Press release para mídia especializada</li>
+                        <li>Abertura de e-commerce</li>
+                        <li>Campanha paga (R$ 10.000/mês)</li>
+                        <li>Parcerias com influenciadores</li>
+                        <li>Press release</li>
                     </ul>
                 </div>
 
                 <div class="timeline-item">
                     <h4>Fase 4: Expansão (Meses 7-12)</h4>
                     <ul>
-                        <li>Parcerias com marketplaces (Mercado Livre, Amazon)</li>
+                        <li>Marketplaces (Mercado Livre, Amazon)</li>
                         <li>Programa de afiliados (15% comissão)</li>
-                        <li>Participação em feiras de educação</li>
-                        <li>Expansão do time comercial para B2B</li>
-                        <li>Início de vendas institucionais</li>
+                        <li>Feiras de educação</li>
+                        <li>Vendas B2B institucionais</li>
                     </ul>
                 </div>
             </div>
 
             <h3>Canais de Marketing</h3>
 
-            <h4>Marketing de Conteúdo (Inbound)</h4>
             <div class="card">
-                <p><strong>Instagram (@equiaprender)</strong></p>
-                <ul>
-                    <li>3 posts/semana: dicas práticas sobre TDAH</li>
-                    <li>5 stories/dia: bastidores, depoimentos, educação</li>
-                    <li>2 reels/semana: conteúdo viral sobre neurodiversidade</li>
-                    <li>Lives mensais com especialistas</li>
-                </ul>
-
-                <p><strong>YouTube</strong></p>
-                <ul>
-                    <li>Série "Meu Filho Tem TDAH, e Agora?" (10 episódios)</li>
-                    <li>Tutoriais de uso dos produtos</li>
-                    <li>Documentário sobre o processo de criação</li>
-                    <li>Entrevistas com neuropediatras, psicopedagogos</li>
-                </ul>
-
-                <p><strong>Blog/SEO</strong></p>
-                <ul>
-                    <li>2 artigos/semana otimizados para SEO</li>
-                    <li>Palavras-chave: "TDAH em crianças", "como ajudar criança com TDAH", "jogos educativos TDAH"</li>
-                    <li>Guest posts em blogs parceiros</li>
-                </ul>
-
-                <p><strong>TikTok</strong></p>
-                <ul>
-                    <li>Conteúdo rápido e educativo (30-60s)</li>
-                    <li>Desafios e trends adaptados ao tema</li>
-                    <li>Depoimentos curtos de pais</li>
-                </ul>
+                <h4>Marketing de Conteúdo (Inbound)</h4>
+                <p><strong>Instagram:</strong> 3 posts/semana + 5 stories/dia + 2 reels/semana</p>
+                <p><strong>YouTube:</strong> Série educativa + tutoriais + documentário</p>
+                <p><strong>Blog/SEO:</strong> 2 artigos/semana otimizados</p>
+                <p><strong>TikTok:</strong> Conteúdo rápido educativo (30-60s)</p>
             </div>
 
-            <h4>Marketing Pago (Outbound)</h4>
             <div class="card">
-                <p><strong>Meta Ads (Instagram/Facebook)</strong></p>
-                <ul>
-                    <li>Segmentação: Pais 28-45 anos, interesse em educação infantil, TDAH, maternidade consciente</li>
-                    <li>Criativos: Vídeos curtos (15s) mostrando produtos em ação</li>
-                    <li>Budget: R$ 6.000/mês (Ano 1)</li>
-                    <li>ROAS esperado: 3:1</li>
-                </ul>
-
-                <p><strong>Google Ads</strong></p>
-                <ul>
-                    <li>Campanhas de busca: palavras-chave de intenção alta</li>
-                    <li>Google Shopping para produtos físicos</li>
-                    <li>Remarketing para visitantes do site</li>
-                    <li>Budget: R$ 4.000/mês</li>
-                </ul>
-            </div>
-
-            <h4>Parcerias Estratégicas</h4>
-            <div class="card">
-                <ul>
-                    <li><strong>Influenciadores:</strong> 10 micro-influenciadores (20-100k seguidores) de maternidade atípica</li>
-                    <li><strong>Associações:</strong> ABDA (Associação Brasileira do Déficit de Atenção)</li>
-                    <li><strong>Centros de equoterapia:</strong> Co-marketing e indicação cruzada</li>
-                    <li><strong>Escolas:</strong> Palestras gratuitas em troca de divulgação</li>
-                    <li><strong>Clínicas:</strong> Material de apoio com branding compartilhado</li>
-                </ul>
+                <h4>Marketing Pago (Outbound)</h4>
+                <p><strong>Meta Ads:</strong> R$ 6.000/mês | ROAS esperado: 3:1</p>
+                <p><strong>Google Ads:</strong> R$ 4.000/mês | Busca + Shopping + Remarketing</p>
             </div>
 
             <h3>Métricas de Sucesso (KPIs)</h3>
@@ -921,19 +825,19 @@
                     <td>120.000</td>
                 </tr>
                 <tr>
-                    <td>Taxa de conversão site</td>
+                    <td>Taxa de conversão</td>
                     <td>2,5%</td>
                     <td>3,5%</td>
                     <td>4,5%</td>
                 </tr>
                 <tr>
-                    <td>CAC (Custo Aquisição Cliente)</td>
+                    <td>CAC</td>
                     <td>R$ 85</td>
                     <td>R$ 65</td>
                     <td>R$ 50</td>
                 </tr>
                 <tr>
-                    <td>LTV (Lifetime Value)</td>
+                    <td>LTV</td>
                     <td>R$ 320</td>
                     <td>R$ 450</td>
                     <td>R$ 580</td>
@@ -963,7 +867,7 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Desenvolvimento de Produtos Físicos</td>
+                    <td>Desenvolvimento de Produtos</td>
                     <td>R$ 40.000</td>
                     <td>Design, prototipagem, moldes, testes</td>
                 </tr>
@@ -975,22 +879,22 @@
                 <tr>
                     <td>Marketing e Branding</td>
                     <td>R$ 30.000</td>
-                    <td>Logo, identidade visual, site, campanha pré-lançamento</td>
+                    <td>Logo, identidade, site, pré-lançamento</td>
                 </tr>
                 <tr>
                     <td>Estoque Inicial</td>
                     <td>R$ 20.000</td>
-                    <td>Produção de 200 unidades de cada produto</td>
+                    <td>200 unidades de cada produto</td>
                 </tr>
                 <tr>
-                    <td>Legalização e Infraestrutura</td>
+                    <td>Legalização</td>
                     <td>R$ 5.000</td>
-                    <td>CNPJ, registro de marca, contrato social</td>
+                    <td>CNPJ, registro de marca</td>
                 </tr>
                 <tr>
                     <td>Reserva Operacional</td>
                     <td>R$ 5.000</td>
-                    <td>Imprevistos e capital de giro</td>
+                    <td>Imprevistos</td>
                 </tr>
                 <tr style="background: #f0f0f0; font-weight: bold;">
                     <td>TOTAL</td>
@@ -1004,31 +908,31 @@
             <div class="card">
                 <ul>
                     <li><strong>Capital próprio:</strong> R$ 50.000 (33%)</li>
-                    <li><strong>Crowdfunding (Catarse):</strong> R$ 80.000 (53%) - Meta: 400 apoiadores com ticket médio R$ 200</li>
-                    <li><strong>Programa de aceleração/edital:</strong> R$ 20.000 (14%) - Ex: Artemisia, Startup Brasil</li>
+                    <li><strong>Crowdfunding:</strong> R$ 80.000 (53%)</li>
+                    <li><strong>Aceleração/Edital:</strong> R$ 20.000 (14%)</li>
                 </ul>
             </div>
 
-            <h3>Projeção de Receitas (36 meses)</h3>
+            <h3>Projeção de Receitas</h3>
             
-            <h4>Ano 1 - Lançamento e Validação</h4>
+            <h4>Ano 1</h4>
             <table>
                 <thead>
                 <tr>
-                    <th>Fonte de Receita</th>
-                    <th>Unidades/Assinantes</th>
-                    <th>Receita Total</th>
+                    <th>Fonte</th>
+                    <th>Volume</th>
+                    <th>Receita</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Produtos Físicos (venda direta)</td>
-                    <td>800 kits vendidos</td>
+                    <td>Produtos Físicos</td>
+                    <td>800 kits</td>
                     <td>R$ 95.000</td>
                 </tr>
                 <tr>
-                    <td>Assinaturas Premium (média 200/mês)</td>
-                    <td>200 x R$ 29,90 x 8 meses</td>
+                    <td>Assinaturas Premium</td>
+                    <td>200/mês x 8 meses</td>
                     <td>R$ 48.000</td>
                 </tr>
                 <tr>
@@ -1037,11 +941,11 @@
                     <td>R$ 32.000</td>
                 </tr>
                 <tr>
-                    <td>B2B (2 escolas)</td>
+                    <td>B2B</td>
                     <td>2 contratos</td>
                     <td>R$ 5.000</td>
                 </tr>
-                <tr style="background: #f0f0f0; font-weight: bold;">
+                <tr style="font-weight: bold; background: #f0f0f0;">
                     <td>TOTAL ANO 1</td>
                     <td></td>
                     <td>R$ 180.000</td>
@@ -1049,85 +953,45 @@
                 </tbody>
             </table>
 
-            <h4>Ano 2 - Crescimento</h4>
+            <h4>Anos 2 e 3</h4>
             <table>
                 <thead>
                 <tr>
-                    <th>Fonte de Receita</th>
-                    <th>Unidades/Assinantes</th>
-                    <th>Receita Total</th>
+                    <th>Fonte</th>
+                    <th>Ano 2</th>
+                    <th>Ano 3</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
                     <td>Produtos Físicos</td>
-                    <td>2.400 kits</td>
                     <td>R$ 285.000</td>
-                </tr>
-                <tr>
-                    <td>Assinaturas Premium (média 800/mês)</td>
-                    <td>800 x R$ 29,90 x 12 meses</td>
-                    <td>R$ 287.000</td>
-                </tr>
-                <tr>
-                    <td>Vendas Vitalícias</td>
-                    <td>180 licenças</td>
-                    <td>R$ 71.000</td>
-                </tr>
-                <tr>
-                    <td>B2B (10 instituições)</td>
-                    <td>8 escolas + 2 clínicas</td>
-                    <td>R$ 22.000</td>
-                </tr>
-                <tr style="background: #f0f0f0; font-weight: bold;">
-                    <td>TOTAL ANO 2</td>
-                    <td></td>
-                    <td>R$ 665.000</td>
-                </tr>
-                </tbody>
-            </table>
-
-            <h4>Ano 3 - Consolidação</h4>
-            <table>
-                <thead>
-                <tr>
-                    <th>Fonte de Receita</th>
-                    <th>Unidades/Assinantes</th>
-                    <th>Receita Total</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Produtos Físicos</td>
-                    <td>5.500 kits</td>
                     <td>R$ 650.000</td>
                 </tr>
                 <tr>
-                    <td>Assinaturas Premium (média 2.000/mês)</td>
-                    <td>2.000 x R$ 29,90 x 12 meses</td>
+                    <td>Assinaturas</td>
+                    <td>R$ 287.000</td>
                     <td>R$ 717.000</td>
                 </tr>
                 <tr>
-                    <td>Vendas Vitalícias</td>
-                    <td>400 licenças</td>
+                    <td>Vitalícias</td>
+                    <td>R$ 71.000</td>
                     <td>R$ 159.000</td>
                 </tr>
                 <tr>
-                    <td>B2B (30 instituições)</td>
-                    <td>25 escolas + 5 clínicas</td>
+                    <td>B2B</td>
+                    <td>R$ 22.000</td>
                     <td>R$ 65.000</td>
                 </tr>
-                <tr style="background: #f0f0f0; font-weight: bold;">
-                    <td>TOTAL ANO 3</td>
-                    <td></td>
+                <tr style="font-weight: bold; background: #f0f0f0;">
+                    <td>TOTAL</td>
+                    <td>R$ 665.000</td>
                     <td>R$ 1.591.000</td>
                 </tr>
                 </tbody>
             </table>
 
-            <h3>Projeção de Custos</h3>
-            
-            <h4>Custos Fixos Mensais</h4>
+            <h3>DRE (Demonstração de Resultados)</h3>
             <table>
                 <thead>
                 <tr>
@@ -1139,67 +1003,7 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Salários (time inicial: fundadora + dev + designer)</td>
-                    <td>R$ 8.000</td>
-                    <td>R$ 18.000</td>
-                    <td>R$ 35.000</td>
-                </tr>
-                <tr>
-                    <td>Infraestrutura (cloud, ferramentas)</td>
-                    <td>R$ 1.500</td>
-                    <td>R$ 3.000</td>
-                    <td>R$ 5.000</td>
-                </tr>
-                <tr>
-                    <td>Marketing Digital</td>
-                    <td>R$ 5.000</td>
-                    <td>R$ 10.000</td>
-                    <td>R$ 15.000</td>
-                </tr>
-                <tr>
-                    <td>Escritório/Coworking</td>
-                    <td>R$ 800</td>
-                    <td>R$ 2.000</td>
-                    <td>R$ 4.000</td>
-                </tr>
-                <tr>
-                    <td>Logística e Fulfillment</td>
-                    <td>R$ 2.000</td>
-                    <td>R$ 5.000</td>
-                    <td>R$ 10.000</td>
-                </tr>
-                <tr style="background: #f0f0f0; font-weight: bold;">
-                    <td>TOTAL MENSAL</td>
-                    <td>R$ 17.300</td>
-                    <td>R$ 38.000</td>
-                    <td>R$ 69.000</td>
-                </tr>
-                </tbody>
-            </table>
-
-            <h4>Custos Variáveis (% da receita)</h4>
-            <div class="card">
-                <ul>
-                    <li><strong>Custo dos Produtos Vendidos (CPV):</strong> 30% da receita de produtos físicos</li>
-                    <li><strong>Taxas de pagamento:</strong> 5% da receita total</li>
-                    <li><strong>Comissões de afiliados:</strong> 15% sobre vendas por afiliados (10% da receita total)</li>
-                    <li><strong>Impostos (Simples Nacional):</strong> 6% da receita</li>
-                </ul>
-            </div>
-
-            <h3>DRE Projetado (Demonstração de Resultados)</h3>
-            <table>
-                <thead>
-                <tr>
-                    <th>Item</th>
-                    <th>Ano 1</th>
-                    <th>Ano 2</th>
-                    <th>Ano 3</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td><strong>Receita Bruta</strong></td>
+                    <td>Receita Bruta</td>
                     <td>R$ 180.000</td>
                     <td>R$ 665.000</td>
                     <td>R$ 1.591.000</td>
@@ -1211,13 +1015,13 @@
                     <td>R$ 95.460</td>
                 </tr>
                 <tr>
-                    <td><strong>Receita Líquida</strong></td>
+                    <td>Receita Líquida</td>
                     <td>R$ 169.200</td>
                     <td>R$ 625.100</td>
                     <td>R$ 1.495.540</td>
                 </tr>
                 <tr>
-                    <td>(-) CPV (30% produtos físicos)</td>
+                    <td>(-) CPV (30%)</td>
                     <td>R$ 28.500</td>
                     <td>R$ 85.500</td>
                     <td>R$ 195.000</td>
@@ -1229,19 +1033,19 @@
                     <td>R$ 828.000</td>
                 </tr>
                 <tr>
-                    <td>(-) Custos Variáveis (taxas, comissões)</td>
+                    <td>(-) Custos Variáveis</td>
                     <td>R$ 27.000</td>
                     <td>R$ 99.750</td>
                     <td>R$ 238.650</td>
                 </tr>
-                <tr style="background: #f0f0f0; font-weight: bold;">
+                <tr style="font-weight: bold; background: #f0f0f0;">
                     <td>Lucro Líquido</td>
                     <td style="color: #d32f2f;">-R$ 24.700</td>
                     <td style="color: #388e3c;">R$ 83.850</td>
                     <td style="color: #388e3c;">R$ 233.890</td>
                 </tr>
                 <tr>
-                    <td><strong>Margem Líquida</strong></td>
+                    <td>Margem Líquida</td>
                     <td>-13,7%</td>
                     <td>12,6%</td>
                     <td>14,7%</td>
@@ -1249,69 +1053,22 @@
                 </tbody>
             </table>
 
-            <div class="card">
-                <p><strong>Análise:</strong> Prejuízo esperado no Ano 1 (fase de investimento e validação). Break-even projetado para o 15º mês. Margem líquida saudável a partir do Ano 2, com crescimento consistente.</p>
-            </div>
-
-            <h3>Fluxo de Caixa - Ano 1 (resumido)</h3>
-            <table>
-                <thead>
-                <tr>
-                    <th>Trimestre</th>
-                    <th>Entradas</th>
-                    <th>Saídas</th>
-                    <th>Saldo</th>
-                    <th>Saldo Acumulado</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Q1</td>
-                    <td>R$ 80.000 (crowdfunding)</td>
-                    <td>R$ 100.000</td>
-                    <td>-R$ 20.000</td>
-                    <td>R$ 130.000</td>
-                </tr>
-                <tr>
-                    <td>Q2</td>
-                    <td>R$ 25.000</td>
-                    <td>R$ 65.000</td>
-                    <td>-R$ 40.000</td>
-                    <td>R$ 90.000</td>
-                </tr>
-                <tr>
-                    <td>Q3</td>
-                    <td>R$ 50.000</td>
-                    <td>R$ 60.000</td>
-                    <td>-R$ 10.000</td>
-                    <td>R$ 80.000</td>
-                </tr>
-                <tr>
-                    <td>Q4</td>
-                    <td>R$ 105.000</td>
-                    <td>R$ 75.000</td>
-                    <td>R$ 30.000</td>
-                    <td>R$ 110.000</td>
-                </tr>
-                </tbody>
-            </table>
-
             <h3>Indicadores-Chave</h3>
             <div class="grid">
                 <div class="metric">
-                    <h4>Break-Even Point</h4>
+                    <h4>Break-Even</h4>
                     <div class="value">Mês 15</div>
-                    <p>Ponto de equilíbrio operacional</p>
+                    <p>Ponto de equilíbrio</p>
                 </div>
                 <div class="metric">
                     <h4>ROI (3 anos)</h4>
                     <div class="value">195%</div>
-                    <p>Retorno sobre investimento inicial</p>
+                    <p>Retorno sobre investimento</p>
                 </div>
                 <div class="metric">
                     <h4>Payback</h4>
                     <div class="value">22 meses</div>
-                    <p>Recuperação do investimento</p>
+                    <p>Recuperação do capital</p>
                 </div>
             </div>
         </div>
@@ -1334,13 +1091,7 @@
                         <button style="background: #667eea; color: white; padding: 12px 40px; border: none; border-radius: 25px; font-size: 1.1em; cursor: pointer;">Começar Aventura!</button>
                     </div>
                 </div>
-                <p><strong>Funcionalidades:</strong></p>
-                <ul>
-                    <li>Cadastro simplificado (nome + idade)</li>
-                    <li>Opção de login com Google para pais</li>
-                    <li>Tutorial interativo de 2 minutos</li>
-                    <li>Escolha do primeiro cavalo virtual</li>
-                </ul>
+                <p><strong>Funcionalidades:</strong> Cadastro simplificado, login com Google, tutorial de 2min, escolha do cavalo</p>
             </div>
 
             <div class="wireframe">
@@ -1348,34 +1099,797 @@
                 <div class="wireframe-screen">
                     <div style="background: linear-gradient(180deg, #87ceeb 0%, #90ee90 100%); padding: 20px; border-radius: 10px;">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-                            <div style="background: white; padding: 10px 20px; border-radius: 20px;">
-                                <strong>⭐ 250 moedas</strong>
-                            </div>
-                            <div style="background: white; padding: 10px 20px; border-radius: 20px;">
-                                <strong>🏆 Nível 5</strong>
-                            </div>
+                            <div style="background: white; padding: 10px 20px; border-radius: 20px;">⭐ 250 moedas</div>
+                            <div style="background: white; padding: 10px 20px; border-radius: 20px;">🏆 Nível 5</div>
                         </div>
                         <div style="text-align: center; margin: 30px 0;">
                             <div style="font-size: 6em;">🐴</div>
-                            <p style="background: white; display: inline-block; padding: 8px 16px; border-radius: 15px; margin-top: 10px;"><strong>Trovão</strong> - Seu cavalo</p>
+                            <p style="background: white; display: inline-block; padding: 8px 16px; border-radius: 15px; margin-top: 10px;"><strong>Trovão</strong></p>
                         </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px;">
-                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">🍎 Alimentar</button>
-                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">🧼 Limpar</button>
-                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">🎮 Jogar</button>
-                            <button style="background: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 1em;">👕 Personalizar</button>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px;">🍎 Alimentar</button>
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px;">🧼 Limpar</button>
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px;">🎮 Jogar</button>
+                            <button style="background: white; padding: 15px; border: none; border-radius: 10px;">👕 Personalizar</button>
                         </div>
                     </div>
                 </div>
-                <p><strong>Funcionalidades:</strong></p>
-                <ul>
-                    <li>Visualização do cavalo virtual animado</li>
-                    <li>Sistema de moedas (ganhas completando atividades)</li>
-                    <li>Barras de status: fome, limpeza, felicidade</li>
-                    <li>Acesso rápido aos mini-jogos</li>
-                    <li>Notificação gentil quando o cavalo precisa de cuidados</li>
-                </ul>
+                <p><strong>Funcionalidades:</strong> Cavalo animado, sistema de moedas, barras de status, acesso aos jogos</p>
             </div>
 
             <div class="wireframe">
-                <h3>3. Menu de Mini-Jogos Educativos</h
+                <h3>3. Menu de Mini-Jogos</h3>
+                <div class="wireframe-screen">
+                    <h4 style="text-align: center; color: #764ba2;">Escolha uma Atividade</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #2196f3;">
+                            <div style="font-size: 3em;">🔢</div>
+                            <strong>Corrida Matemática</strong>
+                            <p style="font-size: 0.9em;">8 min | Nível 2</p>
+                            <div class="status-bar">
+                                <div class="status-fill" style="width: 60%;">60%</div>
+                            </div>
+                        </div>
+                        <div style="background: #fff3cd; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #ffc107;">
+                            <div style="font-size: 3em;">📖</div>
+                            <strong>Palavras Mágicas</strong>
+                            <p style="font-size: 0.9em;">6 min | Nível 1</p>
+                            <div class="status-bar">
+                                <div class="status-fill" style="width: 30%;">30%</div>
+                            </div>
+                        </div>
+                        <div style="background: #c8e6c9; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #4caf50;">
+                            <div style="font-size: 3em;">🧠</div>
+                            <strong>Memória dos Cavalos</strong>
+                            <p style="font-size: 0.9em;">5 min | Nível 3</p>
+                            <div class="status-bar">
+                                <div class="status-fill" style="width: 90%;">90%</div>
+                            </div>
+                        </div>
+                        <div style="background: #f8bbd0; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #e91e63;">
+                            <div style="font-size: 3em;">🧘</div>
+                            <strong>Momento Manada</strong>
+                            <p style="font-size: 0.9em;">3 min</p>
+                            <div style="margin-top: 10px;">✨ Novo!</div>
+                        </div>
+                    </div>
+                </div>
+                <p><strong>Funcionalidades:</strong> Apresentação visual, duração clara, barra de progresso, níveis adaptativos</p>
+            </div>
+
+            <div class="wireframe">
+                <h3>4. Dashboard dos Pais</h3>
+                <div class="wireframe-screen">
+                    <h4 style="color: #764ba2;">Progresso de Maria</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0;">
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 2em; color: #2196f3;">45min</div>
+                            <p style="font-size: 0.9em;">Tempo hoje</p>
+                        </div>
+                        <div style="background: #c8e6c9; padding: 15px; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 2em; color: #4caf50;">12</div>
+                            <p style="font-size: 0.9em;">Atividades</p>
+                        </div>
+                        <div style="background: #fff3cd; padding: 15px; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 2em; color: #ff9800;">Nível 5</div>
+                            <p style="font-size: 0.9em;">Progresso</p>
+                        </div>
+                    </div>
+                    
+                    <h4 style="color: #667eea; margin-top: 20px;">Áreas de Desenvolvimento</h4>
+                    <div style="margin: 15px 0;">
+                        <p><strong>Atenção Sustentada</strong></p>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 75%;">75%</div>
+                        </div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <p><strong>Autorregulação</strong></p>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 60%;">60%</div>
+                        </div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #667eea;">
+                        <strong>💡 Sugestão:</strong> Maria está progredindo bem! Continue com exercícios de autorregulação 2x ao dia.
+                    </div>
+                </div>
+                <p><strong>Funcionalidades:</strong> Métricas de uso, progresso por área, sugestões IA, relatórios</p>
+            </div>
+
+            <div class="wireframe">
+                <h3>5. Realidade Aumentada</h3>
+                <div class="wireframe-screen">
+                    <div style="background: linear-gradient(180deg, #333 0%, #555 100%); padding: 30px; border-radius: 10px; text-align: center; color: white;">
+                        <div style="background: rgba(255,255,255,0.2); display: inline-block; padding: 8px 15px; border-radius: 20px; margin-bottom: 20px;">
+                            📷 Modo Câmera Ativo
+                        </div>
+                        <p style="font-size: 1.2em; margin: 20px 0;">Aponte para o Caderno Interativo</p>
+                        <div style="border: 3px dashed white; width: 200px; height: 200px; margin: 20px auto; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                            <span style="font-size: 4em;">📖</span>
+                        </div>
+                        <button style="background: #667eea; color: white; padding: 12px 30px; border: none; border-radius: 25px; font-size: 1.1em; cursor: pointer;">Escanear Página</button>
+                    </div>
+                </div>
+                <p><strong>Funcionalidades:</strong> QR codes, animações 3D, atividades exclusivas, integração física-digital</p>
+            </div>
+        </div>
+
+        <!-- SCRIPT DE ENTREVISTAS -->
+        <div id="entrevistas" class="section">
+            <h2>🎤 Script de Entrevistas para Validação</h2>
+
+            <div class="card" style="background: #e8f5e9; border-left-color: #4caf50;">
+                <h3>Objetivo das Entrevistas</h3>
+                <p>Validar hipóteses conversando com 20-30 pais de crianças com TDAH para entender dores reais, receptividade à proposta e disposição a pagar.</p>
+                <p><strong>Duração:</strong> 30-45 minutos | <strong>Formato:</strong> Videochamada</p>
+            </div>
+
+            <h3>Roteiro Completo (22 perguntas)</h3>
+
+            <h4>INTRODUÇÃO (5 min)</h4>
+            <div class="card">
+                <p>"Olá! Muito obrigada por aceitar conversar comigo. Sou especialista em neurociência comportamental e psicopedagogia, e estou desenvolvendo recursos educacionais para crianças com TDAH. Não estou vendendo nada hoje, apenas quero entender sua experiência."</p>
+                <p><strong>Consentimento:</strong> "Posso gravar nossa conversa para consulta posterior? Tudo será mantido em sigilo."</p>
+            </div>
+
+            <h4>BLOCO 1: Contexto (5-7 min)</h4>
+            
+            <div class="question">
+                <strong>1. Conte-me sobre seu filho/filha. Qual a idade?</strong>
+                <p><em>Objetivo: Estabelecer contexto e rapport</em></p>
+            </div>
+
+            <div class="question">
+                <strong>2. Quando e como foi o diagnóstico de TDAH?</strong>
+                <p><em>Objetivo: Entender jornada do diagnóstico</em></p>
+            </div>
+
+            <div class="question">
+                <strong>3. Quais são os principais desafios no dia a dia?</strong>
+                <p><em>Objetivo: Identificar pain points. Deixar falar livremente!</em></p>
+                <p><em>Follow-ups: Como é a escola? E as tarefas em casa? Como lida com frustrações?</em></p>
+            </div>
+
+            <h4>BLOCO 2: Recursos Atuais (7-10 min)</h4>
+
+            <div class="question">
+                <strong>4. Que recursos você usa atualmente para ajudar?</strong>
+                <p><em>Objetivo: Mapear concorrentes (terapias, apps, jogos, etc.)</em></p>
+            </div>
+
+            <div class="question">
+                <strong>5. O que funciona bem? O que não funciona?</strong>
+                <p><em>Objetivo: Identificar gaps na oferta atual</em></p>
+            </div>
+
+            <div class="question">
+                <strong>6. Quanto você investe mensalmente em recursos/terapias?</strong>
+                <p><em>Objetivo: Validar disposição a pagar</em></p>
+            </div>
+
+            <div class="question">
+                <strong>7. Já usou algum app educativo? Como foi?</strong>
+                <p><em>Objetivo: Entender familiaridade com tecnologia</em></p>
+            </div>
+
+            <h4>BLOCO 3: Apresentação do Conceito (10-15 min)</h4>
+
+            <div class="card" style="background: #fff3cd; border-left-color: #ff9800;">
+                <p><strong>Script de apresentação:</strong></p>
+                <p>"Agora gostaria de compartilhar uma ideia e ouvir sua opinião sincera. Estou desenvolvendo o Equi-Aprender, um ecossistema de recursos pedagógicos para crianças com TDAH."</p>
+                <p><strong>Descrever:</strong></p>
+                <ul>
+                    <li>Produtos físicos (kits, jogos, cadernos) com tema de cavalos</li>
+                    <li>App digital com haras virtual e mini-jogos de 5-10min</li>
+                    <li>Integração via realidade aumentada</li>
+                    <li>Dashboard para pais acompanharem progresso</li>
+                    <li>Tudo baseado em neurociência comportamental</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                <strong>8. Qual sua primeira reação ao ouvir isso?</strong>
+                <p><em>Objetivo: Capturar impressão genuína</em></p>
+            </div>
+
+            <div class="question">
+                <strong>9. O que mais te chamou atenção? Por quê?</strong>
+                <p><em>Objetivo: Identificar proposta de valor mais ressonante</em></p>
+            </div>
+
+            <div class="question">
+                <strong>10. O que te deixou em dúvida?</strong>
+                <p><em>Objetivo: Identificar pontos de confusão</em></p>
+            </div>
+
+            <div class="question">
+                <strong>11. A temática de cavalos faz sentido? Seu filho gosta?</strong>
+                <p><em>Objetivo: Validar escolha temática</em></p>
+            </div>
+
+            <div class="question">
+                <strong>12. Entre produtos físicos e app, qual parece mais útil?</strong>
+                <p><em>Objetivo: Priorizar desenvolvimento</em></p>
+            </div>
+
+            <div class="question">
+                <strong>13. Se existisse hoje, você compraria? Por que sim ou não?</strong>
+                <p><em>CRÍTICO! Buscar objeções reais. Se sim: "Quanto pagaria?" Se não: "O que precisaria mudar?"</em></p>
+            </div>
+
+            <h4>BLOCO 4: Funcionalidades (5-7 min)</h4>
+
+            <div class="question">
+                <strong>14. Quais funcionalidades são absolutamente essenciais?</strong>
+                <p><em>Listar: jogos educativos, mindfulness, dashboard, AR, produtos físicos</em></p>
+            </div>
+
+            <div class="question">
+                <strong>15. Que funcionalidade eu não mencionei que seria importante?</strong>
+                <p><em>Descobrir necessidades não identificadas</em></p>
+            </div>
+
+            <div class="question">
+                <strong>16. Como prefere descobrir novos produtos? (Instagram, indicação, etc.)</strong>
+                <p><em>Definir estratégia de marketing</em></p>
+            </div>
+
+            <div class="question">
+                <strong>17. Participa de grupos/comunidades sobre TDAH? Quais?</strong>
+                <p><em>Identificar canais para early adopters</em></p>
+            </div>
+
+            <h4>BLOCO 5: Precificação (3-5 min)</h4>
+
+            <div class="card" style="background: #e3f2fd; border-left-color: #2196f3;">
+                <p>"Vou mencionar alguns preços para saber sua reação:"</p>
+            </div>
+
+            <div class="question">
+                <strong>18. Kit físico completo por R$ 149 seria:</strong>
+                <ul>
+                    <li>( ) Barato demais (desconfiaria)</li>
+                    <li>( ) Preço justo</li>
+                    <li>( ) Um pouco caro, mas consideraria</li>
+                    <li>( ) Muito caro, não compraria</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                <strong>19. Assinatura mensal do app por R$ 29,90?</strong>
+                <ul>
+                    <li>( ) Muito barato</li>
+                    <li>( ) Preço justo</li>
+                    <li>( ) Um pouco caro</li>
+                    <li>( ) Muito caro</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                <strong>20. Preferiria pagar uma vez (vitalício) ou mensalmente? Por quê?</strong>
+                <p><em>Objetivo: Definir modelo de negócio preferencial</em></p>
+            </div>
+
+            <h4>ENCERRAMENTO (3 min)</h4>
+
+            <div class="card">
+                <div class="question">
+                    <strong>21. Se eu pudesse fazer UMA coisa para te ajudar com TDAH, o que seria?</strong>
+                    <p><em>Última chance de capturar insights valiosos</em></p>
+                </div>
+
+                <div class="question">
+                    <strong>22. Conhece outras famílias com crianças com TDAH que poderiam conversar comigo?</strong>
+                    <p><em>Snowball sampling para próximas entrevistas</em></p>
+                </div>
+
+                <p style="margin-top: 20px;"><strong>Agradecimento:</strong></p>
+                <p>"Muito obrigada pelo seu tempo! Suas respostas vão me ajudar muito. Posso te adicionar em uma lista para quando o produto estiver pronto? Você teria acesso antecipado com condições especiais."</p>
+                <p><em>[Coletar email e WhatsApp]</em></p>
+            </div>
+
+            <h3>Análise Pós-Entrevistas</h3>
+            <div class="card">
+                <p><strong>Após 20-30 entrevistas, analise:</strong></p>
+                <ul>
+                    <li><strong>Padrões de dores:</strong> Problemas mais mencionados</li>
+                    <li><strong>Objeções recorrentes:</strong> O que fez hesitarem</li>
+                    <li><strong>Funcionalidades prioritárias:</strong> O que é essencial</li>
+                    <li><strong>Sensibilidade a preço:</strong> Faixa de melhor aceitação</li>
+                    <li><strong>Concorrentes:</strong> O que já usam</li>
+                    <li><strong>Canais:</strong> Onde buscam informação</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Critério de sucesso:</strong> Se 40%+ disserem que comprariam pelo preço proposto, a validação é POSITIVA!</p>
+            </div>
+        </div>
+
+        <!-- CRONOGRAMA TÉCNICO -->
+        <div id="cronograma" class="section">
+            <h2>⚙️ Cronograma Técnico de Desenvolvimento</h2>
+
+            <div class="card" style="background: #e8f5e9; border-left-color: #4caf50;">
+                <h3>Visão Geral</h3>
+                <p><strong>Duração:</strong> 9 meses (conceito → lançamento)</p>
+                <p><strong>Metodologia:</strong> Lean Startup + Agile (Sprints de 2 semanas)</p>
+                <p><strong>Time Inicial:</strong> Fundadora + 1 Dev Full-Stack + 1 Designer UX/UI + Freelancers</p>
+            </div>
+
+            <h3>FASE 1: Discovery e Validação</h3>
+            <span class="phase-badge phase-mvp">Meses 1-2</span>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Semanas 1-2: Research</h4>
+                    <ul>
+                        <li>30 entrevistas com pais</li>
+                        <li>Análise de concorrentes</li>
+                        <li>Definição de personas</li>
+                        <li>Mapeamento de jornada</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Relatório de validação</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 3-4: Prototipação</h4>
+                    <ul>
+                        <li>Wireframes do app (5 telas)</li>
+                        <li>Protótipo físico básico</li>
+                        <li>Teste com 10 famílias</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Protótipo Figma + Físico</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 5-6: Refinamento</h4>
+                    <ul>
+                        <li>Incorporar feedback</li>
+                        <li>Definir stack tecnológico</li>
+                        <li>Escopo do MVP</li>
+                        <li>Planejamento de sprints</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Product Backlog priorizado</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 7-8: Branding</h4>
+                    <ul>
+                        <li>Logo e identidade visual</li>
+                        <li>Paleta de cores</li>
+                        <li>Ilustrações dos cavalos</li>
+                        <li>Naming dos produtos</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Brand Guidelines</p>
+                </div>
+            </div>
+
+            <h3>FASE 2: Desenvolvimento do MVP</h3>
+            <span class="phase-badge phase-dev">Meses 3-5</span>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Mês 3 (Sprints 1-2): Fundação</h4>
+                    <p><strong>Backend:</strong></p>
+                    <ul>
+                        <li>Setup Firebase/Supabase</li>
+                        <li>Autenticação de usuários</li>
+                        <li>Banco de dados</li>
+                        <li>APIs REST básicas</li>
+                    </ul>
+                    <p><strong>Frontend:</strong></p>
+                    <ul>
+                        <li>Setup React Native</li>
+                        <li>Navegação</li>
+                        <li>Tela de login</li>
+                        <li>Integração backend</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> App básico funcional</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Mês 4 (Sprints 3-4): Funcionalidades Core</h4>
+                    <p><strong>Haras Virtual:</strong></p>
+                    <ul>
+                        <li>Criação do cavalo</li>
+                        <li>Sistema de moedas</li>
+                        <li>Animações básicas</li>
+                        <li>Cuidados (alimentar, limpar)</li>
+                    </ul>
+                    <p><strong>Mini-Jogos (3):</strong></p>
+                    <ul>
+                        <li>Jogo 1: Matemática</li>
+                        <li>Jogo 2: Alfabetização</li>
+                        <li>Jogo 3: Memória</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Haras + 3 jogos jogáveis</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Mês 5 (Sprints 5-6): Dashboard e Polish</h4>
+                    <p><strong>Dashboard Pais:</strong></p>
+                    <ul>
+                        <li>Tela de progresso</li>
+                        <li>Gráficos de uso</li>
+                        <li>Sugestões básicas</li>
+                        <li>5 vídeos educativos</li>
+                    </ul>
+                    <p><strong>Mindfulness:</strong></p>
+                    <ul>
+                        <li>Momento Manada (3 exercícios)</li>
+                        <li>Áudio e animações</li>
+                    </ul>
+                    <p><strong>QA:</strong></p>
+                    <ul>
+                        <li>Testes com 5 crianças</li>
+                        <li>Correção de bugs</li>
+                        <li>Otimização</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> MVP completo testado</p>
+                </div>
+            </div>
+
+            <h3>FASE 3: Produtos Físicos</h3>
+            <span class="phase-badge phase-dev">Meses 3-5 (paralelo)</span>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Mês 3: Design</h4>
+                    <ul>
+                        <li>Design dos 3 produtos prioritários</li>
+                        <li>Protótipos físicos</li>
+                        <li>Teste com 10 crianças</li>
+                        <li>Iteração</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Protótipos validados</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Mês 4: Sourcing</h4>
+                    <ul>
+                        <li>Pesquisa de fabricantes</li>
+                        <li>Cotações e negociações</li>
+                        <li>Amostras e QC</li>
+                        <li>Fechamento de contratos</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Fornecedores selecionados</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Mês 5: Produção Piloto</h4>
+                    <ul>
+                        <li>Ordem inicial (100 unidades)</li>
+                        <li>Acompanhamento</li>
+                        <li>Inspeção de qualidade</li>
+                        <li>Integração com QR codes</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Lote piloto pronto</p>
+                </div>
+            </div>
+
+            <h3>FASE 4: Beta Testing</h3>
+            <span class="phase-badge phase-launch">Mês 6</span>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Semanas 1-2: Distribuição</h4>
+                    <ul>
+                        <li>Seleção de 30 beta testers</li>
+                        <li>Envio de kits completos</li>
+                        <li>Onboarding</li>
+                        <li>Grupo de WhatsApp</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 3-4: Coleta de Feedback</h4>
+                    <ul>
+                        <li>Monitoramento de métricas</li>
+                        <li>Entrevistas semanais</li>
+                        <li>Análise de bugs</li>
+                        <li>Documentação de melhorias</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 5-6: Iteração</h4>
+                    <ul>
+                        <li>Ajustes críticos</li>
+                        <li>Refinamento UX/UI</li>
+                        <li>Adição de conteúdo</li>
+                        <li>Otimização</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Produto refinado + Testimonials</p>
+                </div>
+            </div>
+
+            <h3>FASE 5: Pré-Lançamento</h3>
+            <span class="phase-badge phase-launch">Mês 7</span>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Semanas 1-2: Infraestrutura</h4>
+                    <ul>
+                        <li>E-commerce (Shopify/WooCommerce)</li>
+                        <li>Integração de pagamentos</li>
+                        <li>Email marketing setup</li>
+                        <li>CRM</li>
+                        <li>Logística e fulfillment</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 3-4: Marketing</h4>
+                    <ul>
+                        <li>Landing page</li>
+                        <li>Criação de conteúdo</li>
+                        <li>Setup redes sociais</li>
+                        <li>Campanha de email</li>
+                        <li>Press kit</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 5-6: Crowdfunding</h4>
+                    <ul>
+                        <li>Página no Catarse</li>
+                        <li>Vídeo pitch</li>
+                        <li>Recompensas e stretch goals</li>
+                        <li>Divulgação</li>
+                        <li><strong>Meta:</strong> R$ 80.000</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Campanha bem-sucedida</p>
+                </div>
+            </div>
+
+            <h3>FASE 6: Lançamento</h3>
+            <span class="phase-badge phase-scale">Mês 8</span>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Semanas 1-2: Soft Launch</h4>
+                    <ul>
+                        <li>Entrega para apoiadores crowdfunding</li>
+                        <li>Abertura do e-commerce</li>
+                        <li>Monitoramento de métricas</li>
+                        <li>Suporte 24/7</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Semanas 3-4: Escala</h4>
+                    <ul>
+                        <li>Campanhas pagas ativas</li>
+                        <li>Parcerias influenciadores</li>
+                        <li>PR e assessoria</li>
+                        <li>Produção maior (500 un)</li>
+                        <li>Expansão marketplaces</li>
+                    </ul>
+                    <p><strong>Entregável:</strong> Produto no mercado + Vendas</p>
+                </div>
+            </div>
+
+            <h3>FASE 7: Expansão</h3>
+            <span class="phase-badge phase-scale">Mês 9+</span>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Roadmap de Evolução</h4>
+                    <p><strong>Prioridade Alta (M9-10):</strong></p>
+                    <ul>
+                        <li>Realidade Aumentada completa</li>
+                        <li>Mais mini-jogos (total 10)</li>
+                        <li>Multiplayer</li>
+                        <li>Conquistas e badges</li>
+                    </ul>
+
+                    <p><strong>Prioridade Média (M11-12):</strong></p>
+                    <ul>
+                        <li>Dashboard web para pais</li>
+                        <li>Google Classroom</li>
+                        <li>Relatórios para terapeutas</li>
+                        <li>Novos produtos físicos</li>
+                    </ul>
+
+                    <p><strong>Futuro (Ano 2):</strong></p>
+                    <ul>
+                        <li>IA para personalização</li>
+                        <li>Versão para TEA/dislexia</li>
+                        <li>Expansão internacional</li>
+                        <li>Certificação para educadores</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Stack Tecnológico</h3>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>Mobile App</h4>
+                    <ul>
+                        <li><strong>Framework:</strong> React Native</li>
+                        <li><strong>Navegação:</strong> React Navigation</li>
+                        <li><strong>Estado:</strong> Redux Toolkit</li>
+                        <li><strong>Animações:</strong> Reanimated + Lottie</li>
+                        <li><strong>AR:</strong> ViroReact</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Backend</h4>
+                    <ul>
+                        <li><strong>BaaS:</strong> Firebase/Supabase</li>
+                        <li><strong>Auth:</strong> Firebase Auth</li>
+                        <li><strong>DB:</strong> Firestore/PostgreSQL</li>
+                        <li><strong>Storage:</strong> Firebase Storage</li>
+                        <li><strong>Functions:</strong> Cloud Functions</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Dashboard Web</h4>
+                    <ul>
+                        <li><strong>Framework:</strong> Next.js + React</li>
+                        <li><strong>UI:</strong> Tailwind + Shadcn</li>
+                        <li><strong>Gráficos:</strong> Recharts</li>
+                        <li><strong>Analytics:</strong> Mixpanel</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>E-commerce</h4>
+                    <ul>
+                        <li><strong>Plataforma:</strong> Shopify</li>
+                        <li><strong>Pagamentos:</strong> Stripe + PagSeguro</li>
+                        <li><strong>Email:</strong> Klaviyo</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>DevOps</h4>
+                    <ul>
+                        <li><strong>Hospedagem:</strong> Vercel + Firebase</li>
+                        <li><strong>CI/CD:</strong> GitHub Actions</li>
+                        <li><strong>Monitoramento:</strong> Sentry</li>
+                        <li><strong>Analytics:</strong> Google + Firebase</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Métricas de Sucesso por Fase</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Fase</th>
+                    <th>Métrica</th>
+                    <th>Meta</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Fase 1 (Validação)</td>
+                    <td>Taxa de interesse nas entrevistas</td>
+                    <td>&gt; 40%</td>
+                </tr>
+                <tr>
+                    <td>Fase 2-3 (Desenvolvimento)</td>
+                    <td>Cumprimento de cronograma</td>
+                    <td>100% sprints no prazo</td>
+                </tr>
+                <tr>
+                    <td>Fase 4 (Beta)</td>
+                    <td>NPS (Net Promoter Score)</td>
+                    <td>&gt; 50</td>
+                </tr>
+                <tr>
+                    <td>Fase 5 (Pré-lançamento)</td>
+                    <td>Meta crowdfunding</td>
+                    <td>R$ 80.000</td>
+                </tr>
+                <tr>
+                    <td>Fase 6 (Lançamento)</td>
+                    <td>Kits vendidos (mês 1)</td>
+                    <td>200 unidades</td>
+                </tr>
+                <tr>
+                    <td>Fase 7 (Expansão)</td>
+                    <td>MAU (Monthly Active Users)</td>
+                    <td>500 usuários</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Riscos e Mitigações</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Risco</th>
+                    <th>Impacto</th>
+                    <th>Probabilidade</th>
+                    <th>Mitigação</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Atraso no desenvolvimento</td>
+                    <td>Alto</td>
+                    <td>Média</td>
+                    <td>Buffer de 2 semanas, MVP enxuto</td>
+                </tr>
+                <tr>
+                    <td>Problemas com fornecedores</td>
+                    <td>Alto</td>
+                    <td>Média</td>
+                    <td>2-3 fornecedores backup</td>
+                </tr>
+                <tr>
+                    <td>Baixa adoção do app</td>
+                    <td>Alto</td>
+                    <td>Baixa</td>
+                    <td>Beta testing robusto, onboarding otimizado</td>
+                </tr>
+                <tr>
+                    <td>Crowdfunding não atingir meta</td>
+                    <td>Médio</td>
+                    <td>Baixa</td>
+                    <td>Pré-campanha forte, plano B com capital</td>
+                </tr>
+                <tr>
+                    <td>Concorrente copiar</td>
+                    <td>Médio</td>
+                    <td>Média</td>
+                    <td>Velocidade, registro de marca, comunidade</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p style="color: #666;">© 2025 Equi-Aprender | Business Plan Confidencial</p>
+            <p style="margin-top: 10px; font-size: 0.9em; color: #999;">Desenvolvido com base em neurociência comportamental e psicopedagogia</p>
+        </footer>
+    </div>
+
+    <script>
+        // Função de navegação entre seções
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remover classe active de todos os botões
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Mostrar seção selecionada
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Adicionar classe active ao botão clicado
+            const activeButton = document.querySelector(`[data-section="${sectionId}"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event listeners para os botões de navegação
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
